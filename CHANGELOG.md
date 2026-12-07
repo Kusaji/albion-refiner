@@ -1,3 +1,7 @@
+## v0.43.15
+- Add conservative safety ranking, input market history checks, stress-tested profit and persistent ranking order.
+- No order book dependency; historical sales are a proxy for liquidity.
+
 ## v0.43.13
 - Replace .4 checkbox with persistent maximum tier and enchantment filters; migrate existing .4 preference.
 - Filter candidates before market requests and show active scan limits.
