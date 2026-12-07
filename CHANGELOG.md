@@ -1,3 +1,7 @@
+## v0.43.22
+- Share the calculator material favicon across all pages, including refresh, back navigation and cross-tab selection changes.
+- Default to 8.3 planks when no valid selection exists.
+
 ## v0.43.21
 - Rotate loading jokes at stage changes after five seconds, or after ten seconds during longer stages.
 - Clarify the financial advice joke refers to a video game.
