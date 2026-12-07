@@ -1,3 +1,8 @@
+## v0.43.12
+- Replace nested calculation disclosures with explicit accessible buttons.
+- Expose batch acquisition quantities, station fees, net revenue, capital and expected economic profit; clarify return assumptions and ROI denominator.
+- Audit zero-focus baseline and preserve existing recipe economics.
+
 ## v0.43.11
 - Share baseline cost, focus and shopping quantity helpers; restrict hearts to 7.3/8.3 per project policy.
 - Default scanner sale city to refining city; transfer sourcing cities and expose calculation breakdown.

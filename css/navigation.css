@@ -58,3 +58,10 @@
  details.opportunity-settings > summary::after { content:"+"; }
  details.opportunity-settings[open] > summary::after { content:"\2212"; }
  details.opportunity-settings > summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+
+/* Explicit audit disclosure avoids nested details styling conflicts. */
+.opportunity-audit { margin: 8px 0; min-width:0; }
+.opportunity-audit .audit-toggle { width:100%; font-size:14px; padding:10px 6px; margin:0; }
+.opportunity-audit > div[hidden] { display:none!important; }
+.opportunity-audit > div:not([hidden]) { display:block!important; }
+.opportunity-audit .ranking-metrics { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
