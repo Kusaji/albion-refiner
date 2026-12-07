@@ -1,3 +1,6 @@
+## v0.43.26
+- Fix header artwork URLs for the parallax layer on all pages, including GitHub Pages subpaths.
+
 ## v0.43.25
 - Add subtle scroll parallax to theme artwork and a clipped portrait hover zoom on all pages, respecting reduced motion.
 
