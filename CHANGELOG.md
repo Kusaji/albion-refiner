@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.41.4
+- Add persistent 0–30,000 session focus, presets and custom no-focus output quantity.
+- Scale session output, shopping, demand, investment and profit; retain focused 30,000 benchmark.
+
 ## v0.41.3
 - Break down outdated prices by required materials, finished output, alternative transmutation and other prices.
 

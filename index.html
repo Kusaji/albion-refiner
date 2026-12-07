@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Albion | Universal Refining Calculator v0.41.3</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Albion | Universal Refining Calculator v0.41.4</title>
 <link id="materialFavicon" rel="icon" type="image/png">
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/theme-init.js">
 </script>
 <main>
 <header class="hero">
-<div class="hero-copy"><small>ALBION ONLINE / AMERICAS</small><h1>Albion Refinery <small class="release-version">v0.41.3</small></h1><p>Lymhurst sourcing · Fort Sterling refining</p><span class="tier">T8.3 WHITEWOOD</span>
+<div class="hero-copy"><small>ALBION ONLINE / AMERICAS</small><h1>Albion Refinery <small class="release-version">v0.41.4</small></h1><p>Lymhurst sourcing · Fort Sterling refining</p><span class="tier">T8.3 WHITEWOOD</span>
 </div><img class="hero-item" src="https://render.albiononline.com/v1/item/T8_PLANKS_LEVEL3@3.png" alt="8.3 Whitewood Planks">
 </header>
 <details class="panel selection" id="materialSelection" open><summary>Material selection <small id="selectionSummary"></small></summary>
@@ -20,6 +20,12 @@
 </div>
 </div>
 </div>
+<div class="selection-group"><h3 class="group-title">Refining session</h3>
+<label for="sessionFocus">Available focus (0–30,000)</label><input id="sessionFocus" type="number" min="0" max="30000" step="1" value="30000">
+<input id="sessionFocusSlider" aria-label="Available focus slider" type="range" min="0" max="30000" step="100" value="30000" style="width:100%">
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><button type="button" data-session-focus="0">0</button><button type="button" data-session-focus="10000">10,000</button><button type="button" data-session-focus="20000">20,000</button><button type="button" data-session-focus="30000">30,000</button></div>
+<div id="noFocusQuantityWrap" hidden><label for="noFocusQuantity">Refined output quantity (without focus)</label><input id="noFocusQuantity" type="number" min="1" max="1000000" step="1" value="100"></div>
+<small id="sessionFocusNote">Session quantities use your available focus. The 30,000-focus benchmark remains separate.</small></div>
 <div class="selection-group"><h3 class="group-title">Acquisition options</h3>
 <div class="option-card"><input type="checkbox" id="enableTrans" checked style="width:18px;height:18px;accent-color:var(--accentfill,#c5a46b)"><label for="enableTrans" style="margin:0">Include transmutation routes</label>
 </div>

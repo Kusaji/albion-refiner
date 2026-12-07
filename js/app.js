@@ -1,3 +1,26 @@
+const sessionPrefs = read('albion-refining-session');
+function boundedSessionValue(value, fallback, min, max) {
+    if (value === '' || value == null || !Number.isFinite(Number(value))) return fallback;
+    return Math.max(min, Math.min(max, Math.floor(Number(value))));
+}
+function sessionSettings() {
+    return { focus: boundedSessionValue($('sessionFocus').value, 30000, 0, 30000), quantity: boundedSessionValue($('noFocusQuantity').value, 100, 1, 1000000) };
+}
+function syncSession() {
+    const session = sessionSettings();
+    $('sessionFocusSlider').value = session.focus;
+    $('noFocusQuantityWrap').hidden = session.focus !== 0;
+    save('albion-refining-session', session);
+}
+$('sessionFocus').value = boundedSessionValue(sessionPrefs.focus, 30000, 0, 30000);
+$('noFocusQuantity').value = boundedSessionValue(sessionPrefs.quantity, 100, 1, 1000000);
+$('sessionFocusSlider').addEventListener('input', () => { $('sessionFocus').value = $('sessionFocusSlider').value; syncSession(); });
+for (const id of ['sessionFocus', 'noFocusQuantity']) {
+    $(id).addEventListener('input', syncSession);
+    $(id).addEventListener('change', () => { const session = sessionSettings(); $(id).value = id === 'sessionFocus' ? session.focus : session.quantity; syncSession(); });
+}
+for (const button of document.querySelectorAll('[data-session-focus]')) button.addEventListener('click', () => { $('sessionFocus').value = button.dataset.sessionFocus; syncSession(); calc(); });
+syncSession();
 const trade = read('albion-trade-preferences');
 $('allowInstant').checked = trade.instant === true;
 $('sellMode').value = trade.mode === 'market' ? 'market' : 'direct';
