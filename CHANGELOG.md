@@ -1,3 +1,6 @@
+## v0.43.24
+- Scroll to a ranking heading when the user expands a Top 3 section; preserve other sections and reduced-motion preferences.
+
 ## v0.43.23
 - Add native same-origin page transitions with a subtle content fade and rise, separate header and navigation snapshots, and reduced-motion support.
 

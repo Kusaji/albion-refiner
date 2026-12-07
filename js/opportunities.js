@@ -78,3 +78,15 @@ document.querySelectorAll(".ranking-return-top").forEach(button => button.addEve
 }));
 
 $('scanProgress').addEventListener('cancel',event=>event.preventDefault());
+
+// Scroll only for user-initiated ranking expansion; scan navigation remains independent.
+document.querySelectorAll('#rankingSections .ranking-section > summary').forEach(summary => {
+  summary.addEventListener('click', event => {
+    const section = summary.parentElement;
+    if (section.open || event.defaultPrevented) return;
+    requestAnimationFrame(() => {
+      if (!section.open) return;
+      section.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start'});
+    });
+  });
+});
