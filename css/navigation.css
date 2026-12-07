@@ -107,3 +107,15 @@
   @view-transition { navigation: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
+
+/* Decorative artwork motion; foreground content remains stationary. */
+.hero { isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: -24px 0; z-index: -1; pointer-events: none; background-image: var(--hero-art, none); background-size: cover; background-position: center; transform: translateY(var(--hero-offset, 0px)); }
+.character-frame { overflow: hidden; border-radius: 8px; border: 1px solid var(--controlborder,#455367); box-sizing: border-box; }
+.character-frame img { border: 0 !important; border-radius: 0 !important; }
+@media (max-width:600px) { .character-frame { max-width:300px; margin-inline:auto; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .character-frame img { transition: transform 240ms ease-out; }
+  .character-frame:hover img { transform: scale(1.08); }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before { transform: none; inset: 0; } }

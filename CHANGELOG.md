@@ -1,3 +1,6 @@
+## v0.43.25
+- Add subtle scroll parallax to theme artwork and a clipped portrait hover zoom on all pages, respecting reduced motion.
+
 ## v0.43.24
 - Scroll to a ranking heading when the user expands a Top 3 section; preserve other sections and reduced-motion preferences.
 
