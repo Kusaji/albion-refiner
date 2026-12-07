@@ -1,3 +1,6 @@
+## v0.43.17
+- Group opportunity metrics and calculation breakdown into labeled subsections.
+
 ## v0.43.16
 - Align ranking card action buttons at the bottom regardless of warning content.
 
