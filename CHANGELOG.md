@@ -1,3 +1,6 @@
+## v0.43.8
+- Default .4 enchanted materials to disabled; retain stale-price inclusion by default and preserve saved preferences.
+
 ## v0.43.7
 - Expose persistent .4 and stale-price preferences, default enabled for new settings.
 - Warn on results using quotes at least eight hours old.
