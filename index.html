@@ -1,177 +1,8 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Albion | Universal Refining Calculator v0.41.7</title>
-<link id="materialFavicon" rel="icon" type="image/png">
-<link rel="stylesheet" href="css/styles.css">
-<script src="js/theme-init.js">
-</script>
-<main>
-<header class="hero">
-<div class="hero-copy"><small>ALBION ONLINE / AMERICAS</small><h1>Albion Refinery <small class="release-version">v0.41.7</small></h1><p>Lymhurst sourcing · Fort Sterling refining</p><span class="tier">T8.3 WHITEWOOD</span>
-</div><img class="hero-item" src="https://render.albiononline.com/v1/item/T8_PLANKS_LEVEL3@3.png" alt="8.3 Whitewood Planks">
-</header>
-<details class="panel selection" id="materialSelection" open><summary>Material selection <small id="selectionSummary"></small></summary>
-<div class="selection-group">
-<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-<div><label for="family">Material</label><select id="family"><option value="wood">Planks</option><option value="hide">Leather</option><option value="ore">Metal bars</option><option value="fiber">Cloth</option><option value="rock">Stone blocks</option></select>
-</div>
-<div><label for="tierSelect">Tier</label><select id="tierSelect"><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select>
-</div>
-<div><label for="enchant">Enchantment</label><select id="enchant"><option value="0">.0</option><option value="1">.1</option><option value="2">.2</option><option value="3">.3</option><option value="4">.4</option></select>
-</div>
-</div>
-</div>
-<div class="selection-group"><h3 class="group-title">Refining session</h3>
-<label for="sessionFocus">Available focus (0–30,000)</label><input id="sessionFocus" type="number" min="0" max="30000" step="1" value="30000">
-<input id="sessionFocusSlider" aria-label="Available focus slider" type="range" min="0" max="30000" step="100" value="30000" style="width:100%">
-<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px"><button type="button" data-session-focus="0">0</button><button type="button" data-session-focus="10000">10,000</button><button type="button" data-session-focus="20000">20,000</button><button type="button" data-session-focus="30000">30,000</button></div>
-<div id="noFocusQuantityWrap" hidden><label for="noFocusQuantity">Refined output quantity (without focus)</label><input id="noFocusQuantity" type="number" min="1" max="1000000" step="1" value="100"></div>
-<small id="sessionFocusNote">Session quantities use your available focus. The 30,000-focus benchmark remains separate.</small></div>
-<div class="selection-group"><h3 class="group-title">Acquisition options</h3>
-<div class="option-card"><input type="checkbox" id="enableTrans" checked style="width:18px;height:18px;accent-color:var(--accentfill,#c5a46b)"><label for="enableTrans" style="margin:0">Include transmutation routes</label>
-</div>
-<div class="option-card"><input type="checkbox" id="allowInstant" style="width:18px;height:18px;accent-color:var(--accentfill,#c5a46b)"><label for="allowInstant" style="margin:0">Allow instant purchases of raw materials</label>
-</div>
-</div>
-<div class="selection-group"><h3 class="group-title">Selling preferences</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px"><label>Selling method<select id="sellMode"><option value="direct">Direct player sale</option><option value="market">Marketplace sell order</option></select></label><label>Direct sale discount (%)<input id="discount" type="number" min="0" max="100" step="0.1" value="5"></label><label>Premium status<select id="premiumStatus"><option value="premium">Premium — 6.5% sell-order fees</option><option value="standard">Non-Premium — 10.5% sell-order fees</option></select></label>
-</div>
-</div>
-<div class="selection-group"><h3 class="group-title">Market locations</h3>
-<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))">
-<div><label for="buyCity">Raw sourcing city</label><select id="buyCity"></select>
-</div>
-<div><label for="lowerCity">Lower-tier sourcing city</label><select id="lowerCity"></select>
-</div>
-<div><label for="sellCity">Selling city</label><select id="sellCity"></select>
-</div>
-</div><small>Auto compares fresh quotes across five royal cities. Refining remains in the bonus city. Transport excluded.</small>
-</div><button type="button" id="refresh" class="calculate-button">Calculate</button>
-</details>
-<aside id="specWarning" class="panel spec-warning" hidden><strong>Configure your Destiny Board</strong><p>Review your character’s refining specializations. Existing unsaved tiers default to 100; new characters start at 0. Enter your actual levels or profit per 30,000 focus may be overestimated.</p>
-<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button type="button" id="goSpec" style="background:var(--accentfill,#c4a46b);color:#11151c">Configure Destiny Board</button><button type="button" id="okSpec">OK</button><button type="button" id="dismissSpec">Don’t show again</button>
-</div>
-</aside>
-<details class="panel" id="profile"><summary>Destiny Board <small><span id="focusSummary">Focus estimate</span></small><span id="specSavedBadge" hidden>✓ Saved</span></summary>
-<div class="selection-group spec-controls">
-<label for="specMode">Specialization mode</label><select id="specMode"><option value="current">Current spec</option><option value="max">Max spec (100 across all tiers)</option></select>
-<label for="specCharacter">Character</label><select id="specCharacter"></select>
-<div class="spec-character-actions"><button type="button" id="newCharacter">+ New character</button><button type="button" id="renameCharacter">Rename</button><button type="button" id="deleteCharacter">Delete</button></div>
-<small>Profiles are stored in this browser only. Max spec never changes saved character levels.</small>
-</div><div id="specs" class="scroll">
-</div><small id="profileStatus" role="status" style="display:block;margin-top:12px;color:var(--positive,#7ed9a4)">Changes saved automatically in this browser.</small><button type="button" id="saveSpec" style="margin-top:12px">Save Destiny Board</button><p id="focusEstimate"></p><small>Existing unsaved tiers default to 100; newly created characters start at 0. Enter tier specialization levels (0–100). Estimated focus can be overridden in advanced settings.</small>
-</details>
-<div id="lossAlert" class="loss-alert" role="alert" hidden><strong>⚠ WARNING: NET LOSS — DO NOT REFINE</strong><p id="lossAmount"></p><p id="lossAdvice"></p>
-</div>
-<details class="panel overview" id="profitOverview"><summary>Profit overview <small id="profitState" aria-live="polite"></small> <small id="freshnessState" aria-live="polite"></small></summary>
-<div id="marketAlert" role="status" hidden>
-</div>
-<div id="priceProjectHelp" class="price-project-help" hidden>Help improve market pricing: <a href="https://www.albion-online-data.com/" target="_blank" rel="noopener noreferrer">Get the Albion Online Data Project client</a>. Run it while browsing markets in-game.</div>
-<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0;padding:10px 12px;border:1px solid var(--border,#39434f);border-radius:8px;background:var(--inset,#151b23)">
-<div style="display:flex;align-items:center;gap:16px;width:100%"><img id="activeCraftIcon" width="80" height="80" style="object-fit:contain;flex-shrink:0" alt="">
-<div><small>Refining</small><strong id="activeCraftName" style="display:block;font-size:22px;margin:3px 0 6px;color:var(--accent,#e9c58a)" aria-live="polite">—</strong><small id="activeSpec" style="display:block">—</small><small id="activeSpecFocus" style="display:block;margin-top:3px"></small>
-</div>
-</div><button type="button" id="editActiveSpec" style="font-size:12px">Edit specialization</button>
-</div>
-<div class="refresh-strip" aria-live="polite">
-<div><small>Prices updated</small><strong id="refreshCount">—</strong>
-</div>
-<div><small>Data provider</small><strong><a href="https://www.albion-online-data.com/" target="_blank" rel="noopener noreferrer">Albion Online Data Project</a></strong>
-</div>
-<div><small>Last refresh</small><strong id="refreshTime">—</strong>
-</div>
-<div><small>Outdated prices (4+ hours)</small><strong id="outdatedCount" class="outdated-count">0</strong><small id="outdatedSevere"></small><div id="outdatedBreakdown" aria-live="polite"></div><button type="button" id="jumpOutdated" disabled>Go to next outdated</button>
-</div>
-</div><p id="storageWarning" hidden role="alert" style="color:var(--negative,#ff9292)">Browser storage unavailable. Changes may not survive reopening this file.</p><p id="status" role="status">No API refresh yet.</p>
-<details class="methodology"><summary>Market data methodology</summary>
-<ul>
-<li>Quotes aged 4+ hours are stale; 8+ hours are severely outdated.</li>
-<li>Latest valid stale quotes can fill empty fields.</li>
-<li>Historical averages and opposite-order prices are estimates, not executable orders. History searched up to one year.</li>
-<li>Buy orders: +1 silver; output sell orders: −1 silver.</li>
-<li>Market coverage: five royal cities.</li>
-</ul>
-</details>
-<div id="recommendedRecipe" class="recipe-banner">
-</div>
-<div class="metrics" id="metrics">
-</div>
-<details id="focusComparison" class="subsection" hidden><summary>Compare with 30,000 focus</summary>
-<p>Hypothetical focused session, not included in the current session profit. Uses your configured specialization or manual focus override and focused resource return rate.</p>
-<div class="metrics" id="focusComparisonMetrics"></div>
-</details>
-<details id="recipeAlternatives" class="subsection" hidden><summary>Compare alternative recipe</summary>
-<div id="heartOverview">
-</div>
-</details>
-<details id="calculationBreakdown" class="subsection"><summary>Calculation breakdown</summary>
-<div id="audit" class="audit-steps">
-</div>
-</details>
-<div id="validation" class="validation" role="status" hidden>
-</div><p>Direct trade uses your configured discount, with no marketplace fees. Heart returns are configurable (default enabled); verify in game. Focus and station costs may be estimates.</p><button type="button" class="result-next" id="seeRefiningOutput">See refining output ↓</button>
-</details>
-<details class="panel" id="refiningOutput"><summary>Refining output <small id="outputSummary">30,000 focus session</small></summary>
-<div id="outputMetrics">
-</div><button type="button" class="result-next" id="seeMarketDemand">See market demand ↓</button>
-</details>
-<details id="marketDemand" class="panel"><summary>Market demand <small>Historical sales volume</small></summary>
-<div id="demandBody" aria-live="polite">
-</div><button type="button" class="result-next" id="seeShoppingList">See shopping list ↓</button>
-</details>
-<details class="panel" id="materials"><summary>Material requirements <small id="materialsSummary">30,000 focus session</small></summary>
-<aside class="purchase-note" role="note"><strong>Verify before purchasing</strong>
-<div>Market prices may be outdated or based on historical estimates. Always verify current prices, available quantities and station fees in-game before committing silver. Estimated profits are not guaranteed.</div>
-</aside>
-<div id="shoppingRows">
-</div>
-<div id="detail">
-</div><button type="button" id="viewMarketPrices" class="result-next">View market prices ↓</button>
-</details>
-<details class="panel" id="prices"><summary>Market prices <small>Selected material markets</small></summary>
-<div class="inset-group"><h3 class="group-title">Required materials</h3>
-<div id="requiredMarket" class="price-table">
-</div>
-</div>
-<div class="inset-group"><h3 class="group-title">Finished product</h3>
-<div id="finishedMarket" class="price-table">
-</div>
-</div>
-<details id="alternativePrices" class="subsection"><summary>Alternative material prices</summary>
-<div id="market" class="price-table">
-</div>
-</details>
-<details id="cityComparison" class="subsection"><summary>Cross-city market comparison</summary>
-<div id="cityQuotes" class="scroll">
-</div>
-<div id="freshness" class="scroll">
-</div>
-</details><button type="button" id="takeDeeperDive" class="result-next">Take a deeper dive ↓</button>
-<button type="button" id="aboutApp" class="back-top" aria-controls="appFooter">About the app (?)</button>
-</details>
-<details class="panel" id="deeperDive"><summary>Advanced analysis &amp; settings <small>Optional detailed analysis</small></summary>
-<details class="subsection" id="acquisition"><summary>Acquisition comparison <small>Compare sourcing routes</small></summary>
-<div class="scroll">
-<table>
-<thead>
-<tr><th>Method</th><th>Raw cost</th><th>Market profit / unit</th><th>Direct trade profit / unit</th>
-</tr>
-</thead>
-<tbody id="compare">
-</tbody>
-</table>
-</div>
-<div id="usedItems" class="used-items">
-</div><p id="recipecompare"></p>
-</details>
-<details class="subsection" id="sourcing"><summary>Transmutation & sourcing <small>Acquisition routes and fees</small></summary>
-<div id="source" class="price-table">
-</div>
-</details>
-<details class="subsection" id="config"><summary>Advanced refining settings <small>Focus, returns and regular-user fees</small></summary>
-<div id="settings" class="price-table">
-</div><button id="reset">Reset selected material</button>
-</details>
-</details>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Albion Refiner | Refine smarter</title><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/navigation.css"><script src="js/theme-init.js"></script></head><body><main id="top">
+<nav class="site-nav" aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="calculator.html">Calculator</a><a href="opportunities.html">Opportunity Finder</a></nav>
+<header class="hero"><div class="hero-copy"><small>ALBION ONLINE / AMERICAS</small><h1>Albion Refiner <small class="release-version">v0.42.0</small></h1><p>Refine smarter</p></div></header>
+<section class="panel landing-intro"><h2>Make informed refining decisions</h2><p>Compare material costs, market prices and focus efficiency using community-powered market data.</p><div class="tool-grid"><article class="tool-card"><h2>Refining Calculator</h2><p>Calculate profit, material requirements, acquisition routes and focus efficiency for a selected material.</p><a class="site-action primary" href="calculator.html">Open calculator →</a></article><article class="tool-card"><h2>Opportunity Finder</h2><small>Coming soon</small><p>Find the most worthwhile refining opportunities based on character specialization, prices and market demand.</p><a class="site-action" href="opportunities.html">View opportunity finder →</a></article></div><p>Free. Open source. Community powered.</p></section>
 <link rel="stylesheet" href="css/footer.css">
 <div class="theme-picker"><label for="themePicker">Appearance</label><select id="themePicker"><option value="dark">Classic Dark</option><option value="light">Classic Light</option><option value="fort">Fort Sterling</option><option value="lym">Lymhurst</option><option value="mart">Martlock</option><option value="thet">Thetford</option><option value="bridge">Bridgewatch</option><option value="caer">Caerleon</option></select>
 </div>
@@ -193,6 +24,7 @@
 </div>
 </div><p>Help keep market prices current for everyone by running the community data client while browsing markets in-game.</p><a href="https://www.albion-online-data.com/" target="_blank" rel="noopener noreferrer">Visit project website &amp; get the data client</a>
 </div>
+<p><a href="https://github.com/Kusaji/albion-refiner">View source on GitHub</a> · AGPL-3.0</p>
 <section class="support-project"><h3>Support the Project</h3><p>Found this calculator useful? Consider supporting its continued development.</p><p>Every feature is completely free. Contributions are entirely optional and help support maintenance, future improvements and any hosting costs.</p>
 <div class="support-links"><a href="https://ko-fi.com/kusaji" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h14v7a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z M17 9h2a3 3 0 0 1 0 6h-2 M7 3v3 M11 3v3"/></svg>Support on Ko-fi</a><a href="https://www.patreon.com/c/FPV_412" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 4 12C-1 5 8 1 12 7c4-6 13-2 8 5z"/></svg>Support on Patreon</a>
 </div><small>No paywalls. No exclusive features. Just optional support.</small>
@@ -203,20 +35,5 @@
 <div style="margin-top:14px;text-align:center;font-size:15px;font-weight:600"><a href="https://discord.gg/BsQQxmC9CJ" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:10px;color:var(--accent,#e8c58a);text-decoration:underline;text-underline-offset:3px"><img src="assets/images/guild.webp" alt="" width="56" height="56" style="width:56px;height:56px;object-fit:cover;border:1px solid var(--accent,#e8c58a);border-radius:7px;flex-shrink:0">In and Out is recruiting</a>
 </div>
 </div>
-</footer><button type="button" class="back-top" id="footerBackTop">↑ Back to top</button>
-</main>
-<link rel="stylesheet" href="css/dialogs.css">
-<dialog id="severePriceDialog" aria-labelledby="severePriceTitle" aria-describedby="severePriceMessage"><h2 id="severePriceTitle">⚠ Severely outdated market prices</h2><p id="severePriceMessage">Some required purchase material prices are severely outdated (8+ hours old). Estimated profits, material costs and refining results may differ significantly from actual in-game prices.</p><p><strong>Verify current market prices in-game before purchasing materials.</strong></p>
-<div class="dialog-actions"><button type="button" id="severePriceNever">Don't show again</button><button type="button" id="severePriceOK" autofocus>OK</button>
-</div>
-</dialog>
-<script src="js/config.js"></script>
-<script src="js/setup.js"></script>
-<script src="js/destiny-board.js"></script>
-<script src="js/demand.js"></script>
-<script src="js/refining.js"></script>
-<script src="js/price-status.js"></script>
-<script src="js/ui.js"></script>
-<script src="js/market.js"></script>
-<script src="js/app.js"></script>
-</html>
+</footer><a class="site-action" href="#top">↑ Back to top</a>
+</main></body></html>

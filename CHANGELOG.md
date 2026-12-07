@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.42.0
+- Introduce homepage, dedicated calculator page and Opportunity Finder placeholder.
+- Add shared navigation and theme preferences; retain calculator storage keys and calculation scripts.
+- Preserve footer credits and support links across pages.
+
 ## v0.41.7
 - Add About the app button between Take a deeper dive and Back to top, scrolling to the existing footer.
 
