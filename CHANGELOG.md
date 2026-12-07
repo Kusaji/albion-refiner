@@ -1,3 +1,6 @@
+## v0.43.31
+- Load the shared return-to-top animation script on the Calculator before its button handlers.
+
 ## v0.43.30
 - Standardize Albion Refiner branding across all page headers and browser tab titles.
 
