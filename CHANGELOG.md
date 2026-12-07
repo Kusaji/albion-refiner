@@ -1,3 +1,14 @@
+## v0.44.0 — Opportunity Finder public release
+
+- Introduce a dedicated Opportunity Finder with maximum-profit, demand-adjusted and conservative safety rankings.
+- Share character profiles and specialization settings; support capital limits, focus budgets, zero-focus batches, and tier/enchantment filters.
+- Show acquisition costs, expected profit, ROI, historical sales coverage, quote freshness and calculation breakdowns.
+- Transfer selected opportunities and their price snapshots to the Calculator for consistent initial estimates.
+- Share market request caching and rate-limit handling; retain available cached data with explicit warnings.
+- Polish navigation, themes, loading progress, optional loading humor and accessible animations.
+- Historical sales are a proxy for demand, not a guarantee of liquidity. Finder estimates use baseline settings and standard/faction-heart recipes; advanced Calculator options can differ.
+- Release promotion only: no functional changes from v0.43.33.
+
 ## v0.43.33
 - Show readable market demand errors, including rate limits, and retain cached historical sales with an explicit warning.
 
