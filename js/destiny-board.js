@@ -106,4 +106,4 @@ $('okSpec').onclick=()=>{$('specWarning').hidden=true;};
 $('goSpec').onclick=()=>{const p=$('profile');p.open=true;p.scrollIntoView({behavior:'smooth',block:'start'});};
 $('dismissSpec').onclick=()=>{activeProfile().dismissed=true;$('specWarning').hidden=true;persistSpecs();};
 persistSpecs();
-function estimatedFocus() { const levels = [4, 5, 6, 7, 8].map(i => Math.max(0, Math.min(100, Number($('spec-' + $('family').value + '-' + i)?.value) || 0))); const efficiency = 30 * levels.reduce((a, b) => a + b, 0) + 250 * levels[t - 4]; return Math.max(1, Math.round([54, 94, 164, 287, 503, 880, 1539, 2694, 4714][t + e - 4] / 2 ** (efficiency / 10000))); }
+function estimatedFocus() { const levels = [4, 5, 6, 7, 8].map(i => Math.max(0, Math.min(100, Number($('spec-' + $('family').value + '-' + i)?.value) || 0))); return refiningFocus(t,e,levels); }

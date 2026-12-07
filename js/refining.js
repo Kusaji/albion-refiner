@@ -64,7 +64,7 @@ function calc() {
         return false; return (v.rawQty - v.heartRaw) * x * (1 - r) > v.heartQty * v.heart * (1 - hr); };
     let cost = x => { if (!ready || !Number.isFinite(x))
         return null; let use = recipeFor(x), raw = use ? v.heartRaw : v.rawQty, hearts = use ? v.heartQty : 0; if (!Number.isFinite(raw) || raw <= 0 || use && (!has('heart', 'heartQty') || v.heart <= 0 || hearts <= 0))
-        return null; return (raw * x + v.lowerQty * (v.lower || 0)) * (1 - r) + hearts * (v.heart || 0) * (1 - hr) + station; };
+        return null; return refiningUnitCost(raw,x,v.lowerQty,v.lower||0,hearts,v.heart||0,r,hr,station); };
     const discount = Math.max(0, Math.min(100, Number($('discount').value) || 0)), directFactor = 1 - discount / 100, primaryDirect = $('sellMode').value === 'direct';
     let c = missing.length ? null : cost(rates[v.method]), rev = v.sale * (1 - Math.min(100, v.sellfee) / 100), p = c === null ? null : rev - c, d = c === null ? null : v.sale * directFactor - c, q = has('focus') && v.focus > 0 ? Math.floor(session.focus / v.focus) : null;
     if (noFocus) q = session.quantity;
@@ -228,7 +228,7 @@ function groupMarket(rawKey, heart) { for (const [k] of marketMap) {
     if (row.parentElement.id !== dest)
         $(dest).append(row);
 } }
-function shoppingQty(gross, net, perCraft) { return Math.min(Math.ceil(gross), Math.max(Math.ceil(perCraft), Math.ceil(net * 1.05))); }
+function shoppingQty(gross, net, perCraft) { return refiningShoppingQty(gross,net,perCraft); }
 function renderShopping(c, q, n, h, v, r, selected, rawKey, station, rates) {
     const host = $('shoppingRows');
     host.replaceChildren();

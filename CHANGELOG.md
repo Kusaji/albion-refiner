@@ -1,3 +1,7 @@
+## v0.43.11
+- Share baseline cost, focus and shopping quantity helpers; restrict hearts to 7.3/8.3 per project policy.
+- Default scanner sale city to refining city; transfer sourcing cities and expose calculation breakdown.
+
 ## v0.43.10
 - Make Opportunity Finder configuration and ranking subsections independently collapsible; keep scan controls accessible.
 
