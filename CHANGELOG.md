@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.41.7
+- Add About the app button between Take a deeper dive and Back to top, scrolling to the existing footer.
+
 ## v0.41.6
 - Expand the final profit card across both columns when the card count is odd; use natural card order.
 
