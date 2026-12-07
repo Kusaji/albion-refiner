@@ -66,4 +66,18 @@ for (const panel of document.querySelectorAll('details.panel:not(#materialSelect
 }
 $('footerBackTop').addEventListener('click', backToMaterialSelection);
 setup();
+const handoff=read('albion-opportunity-handoff');
+try { localStorage.removeItem('albion-opportunity-handoff'); } catch {}
+if (JSON.stringify(handoff.selection)===JSON.stringify(selectors.map((el,i)=>i?Number(el.value):el.value))) {
+    const applyQuote=(id,q,price=q?.price)=>{if(!$(id))return;$(id).value=q?price:'';delete meta[id];if(q)meta[id]={value:Number($(id).value),city:q.city,stamp:new Date(Date.parse(q.stamp?.replace(/(?<!Z)(?<![+-]\d\d:\d\d)$/,'Z'))).toISOString(),source:'Albion Online Data Project'};};
+    for(const [id] of marketMap) { $(id).value='';delete meta[id]; }
+    applyQuote(handoff.raw.method==='instant'?'instant':'log',handoff.raw,handoff.raw.method==='instant'?handoff.raw.price:handoff.raw.price/1.025);
+    applyQuote('lower',handoff.lower);applyQuote('sale',handoff.sale);applyQuote('heart',handoff.heart);
+    const settings={method:handoff.raw.method,recipe:handoff.h?'heart':'standard',buyfee:2.5,dailyBonus:0,rr:53.9,rr0:36.7,focus:handoff.focus,rawQty:handoff.rawN+Number(handoff.h),lowerQty:1,heartReturns:1,heartQty:1,heartRaw:handoff.rawN+Number(handoff.h)-1,nutrition:2**(Number(selectors[1].value)+Number(selectors[2].value))*.1125};
+    for(const [id,value] of Object.entries(settings))if($(id))$(id).value=value;
+    $('stationRate').value=handoff.station*100/Number($('nutrition').value);
+    saveMeta();renderAges();calc();
+    $('refreshCount').textContent='Finder snapshot';$('refreshTime').textContent=new Date(handoff.at).toLocaleString();
+    $('status').textContent='Using Opportunity Finder price snapshot and baseline settings. Calculate to refresh market prices. Saved prices and settings for this material have been replaced.';
+}
 setInterval(() => { renderAges(); renderUsedPrices(); }, 15000);

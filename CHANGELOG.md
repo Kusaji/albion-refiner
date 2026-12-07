@@ -1,3 +1,6 @@
+## v0.43.32
+- Transfer Finder quote snapshot and baseline settings to Calculator; add shared request cache and rate-limit warning.
+
 ## v0.43.31
 - Load the shared return-to-top animation script on the Calculator before its button handlers.
 
