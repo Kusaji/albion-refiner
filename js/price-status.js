@@ -34,6 +34,7 @@ function showSeverePriceWarning() { const dialog = $('severePriceDialog'); if (s
 $('severePriceOK').onclick = () => $('severePriceDialog').close();
 $('severePriceNever').onclick = () => { severePriceDismissed = true; save('albion-severe-price-popup-dismissed', true); $('severePriceDialog').close(); };
 function renderUsedPrices() {
+    renderOutdated();
     const host = $('usedItems'), alert = $('marketAlert');
     host.replaceChildren();
     let stale = [], unknown = [], historical = [];
@@ -67,7 +68,8 @@ function renderUsedPrices() {
         host.append(card);
     }
     const oldest = stale.sort((a, b) => b.hours - a.hours)[0], bad = !!(oldest || unknown.length || historical.length), severe = !!(oldest && oldest.hours >= 8), targets = [...stale, ...historical, ...unknown];
-    severePriceResult = severe;
+    // Only actual acquisition inputs trigger the blocking modal; output prices retain inline warnings.
+    severePriceResult = stale.some(({ k, hours }) => k !== 'sale' && hours >= 8);
     alert.hidden = !bad;
     alert.className = severe ? 'severe' : '';
     alert.replaceChildren();
@@ -110,7 +112,31 @@ function renderUsedPrices() {
 function ageText(stamp) { const mins = Math.max(0, Math.floor((Date.now() - new Date(stamp).getTime()) / 60000)); if (!Number.isFinite(mins))
     return 'Unknown age'; return mins < 1 ? 'Just now' : mins < 60 ? mins + ' min ago' : mins < 1440 ? Math.floor(mins / 60) + 'h ' + mins % 60 + 'm ago' : Math.floor(mins / 1440) + 'd ' + Math.floor(mins % 1440 / 60) + 'h ago'; }
 function outdatedFields() { return [...new Set(marketMap.map(([k]) => k))].map(k => { const el = $(k), m = meta[k] || {}, stamp = Date.parse(m.stamp); return { k, el, hours: el && Number(el.value) > 0 && Number(el.value) === m.value && Number.isFinite(stamp) ? (Date.now() - stamp) / 3600000 : -1 }; }).filter(x => x.hours >= 4).sort((a, b) => a.el.compareDocumentPosition(b.el) & 4 ? -1 : 1); }
-function renderOutdated() { const rows = outdatedFields(), severe = rows.filter(x => x.hours >= 8).length; $('outdatedCount').textContent = String(rows.length); $('outdatedCount').className = 'outdated-count ' + (severe ? 'severe' : rows.length ? 'stale' : ''); $('outdatedSevere').textContent = severe ? severe + ' severely outdated (8+ hours)' : ''; $('jumpOutdated').disabled = !rows.length; }
+function renderOutdated() {
+    const rows = outdatedFields(), severe = rows.filter(x => x.hours >= 8).length;
+    const required = new Set(usedPrices.filter(x => x.k !== 'sale').map(x => x.k));
+    const trans = new Set(Object.values(paths).map(x => x.k));
+    const groups = [
+        ['Required materials', rows.filter(x => required.has(x.k))],
+        ['Finished product', rows.filter(x => x.k === 'sale')],
+        ['Alternative transmutation', rows.filter(x => trans.has(x.k) && !required.has(x.k))],
+        ['Other / not selected', rows.filter(x => !required.has(x.k) && x.k !== 'sale' && !trans.has(x.k))]
+    ];
+    $('outdatedCount').textContent = String(rows.length);
+    $('outdatedCount').className = 'outdated-count ' + (severe ? 'severe' : rows.length ? 'stale' : '');
+    $('outdatedSevere').textContent = severe ? severe + ' severely outdated (8+ hours)' : '';
+    const host = $('outdatedBreakdown');
+    host.replaceChildren();
+    for (const [label, items] of groups) {
+        if (!items.length) continue;
+        const count = items.filter(x => x.hours >= 8).length;
+        const line = document.createElement('small');
+        line.className = 'outdated-count ' + (count ? 'severe' : 'stale');
+        line.textContent = label + ': ' + items.length + (count ? ' (' + count + ' severe)' : '') + (label === 'Required materials' && items.some(x => trans.has(x.k)) ? ' · includes transmutation' : '');
+        host.append(line);
+    }
+    $('jumpOutdated').disabled = !rows.length;
+}
 $('jumpOutdated').onclick = () => { const rows = outdatedFields(); if (!rows.length)
     return; const first = rows[(rows.findIndex(x => x.k === outdatedCursor) + 1) % rows.length]; outdatedCursor = first.k; const el = first.el; for (let parent = el.parentElement; parent; parent = parent.parentElement)
     if (parent.tagName === 'DETAILS')

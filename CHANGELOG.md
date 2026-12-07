@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.41.3
+- Break down outdated prices by required materials, finished output, alternative transmutation and other prices.
+
+## v0.41.2
+- Restrict severe-price popup to required acquisition materials; retain inline warnings for finished output and other prices.
+
 ## v0.41.1
 - Add current/max specialization modes and local character profiles.
 - Migrate existing specialization values into the default character; retain legacy storage.

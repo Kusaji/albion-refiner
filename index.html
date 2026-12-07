@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Albion | Universal Refining Calculator v0.41.1</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Albion | Universal Refining Calculator v0.41.3</title>
 <link id="materialFavicon" rel="icon" type="image/png">
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/theme-init.js">
 </script>
 <main>
 <header class="hero">
-<div class="hero-copy"><small>ALBION ONLINE / AMERICAS</small><h1>Albion Refinery <small class="release-version">v0.41.1</small></h1><p>Lymhurst sourcing · Fort Sterling refining</p><span class="tier">T8.3 WHITEWOOD</span>
+<div class="hero-copy"><small>ALBION ONLINE / AMERICAS</small><h1>Albion Refinery <small class="release-version">v0.41.3</small></h1><p>Lymhurst sourcing · Fort Sterling refining</p><span class="tier">T8.3 WHITEWOOD</span>
 </div><img class="hero-item" src="https://render.albiononline.com/v1/item/T8_PLANKS_LEVEL3@3.png" alt="8.3 Whitewood Planks">
 </header>
 <details class="panel selection" id="materialSelection" open><summary>Material selection <small id="selectionSummary"></small></summary>
@@ -73,7 +73,7 @@
 </div>
 <div><small>Last refresh</small><strong id="refreshTime">—</strong>
 </div>
-<div><small>Outdated prices (4+ hours)</small><strong id="outdatedCount" class="outdated-count">0</strong><small id="outdatedSevere"></small><button type="button" id="jumpOutdated" disabled>Go to next outdated</button>
+<div><small>Outdated prices (4+ hours)</small><strong id="outdatedCount" class="outdated-count">0</strong><small id="outdatedSevere"></small><div id="outdatedBreakdown" aria-live="polite"></div><button type="button" id="jumpOutdated" disabled>Go to next outdated</button>
 </div>
 </div><p id="storageWarning" hidden role="alert" style="color:var(--negative,#ff9292)">Browser storage unavailable. Changes may not survive reopening this file.</p><p id="status" role="status">No API refresh yet.</p>
 <details class="methodology"><summary>Market data methodology</summary>
@@ -195,7 +195,7 @@
 </footer><button type="button" class="back-top" id="footerBackTop">↑ Back to top</button>
 </main>
 <link rel="stylesheet" href="css/dialogs.css">
-<dialog id="severePriceDialog" aria-labelledby="severePriceTitle" aria-describedby="severePriceMessage"><h2 id="severePriceTitle">⚠ Severely outdated market prices</h2><p id="severePriceMessage">Some market prices used in this calculation are severely outdated (8+ hours old). Estimated profits, material costs and refining results may differ significantly from actual in-game prices.</p><p><strong>Verify current market prices in-game before purchasing materials.</strong></p>
+<dialog id="severePriceDialog" aria-labelledby="severePriceTitle" aria-describedby="severePriceMessage"><h2 id="severePriceTitle">⚠ Severely outdated market prices</h2><p id="severePriceMessage">Some required purchase material prices are severely outdated (8+ hours old). Estimated profits, material costs and refining results may differ significantly from actual in-game prices.</p><p><strong>Verify current market prices in-game before purchasing materials.</strong></p>
 <div class="dialog-actions"><button type="button" id="severePriceNever">Don't show again</button><button type="button" id="severePriceOK" autofocus>OK</button>
 </div>
 </dialog>
