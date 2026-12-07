@@ -1,3 +1,6 @@
+## v0.43.28
+- Reframe default dragon header artwork toward the top to reveal its head, retaining entrance animation and city theme framing.
+
 ## v0.43.27
 - Replace scroll-driven header parallax with an 800ms entrance pan from 18px above center; preserve artwork paths, portrait hover and reduced-motion support.
 
