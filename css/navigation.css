@@ -68,3 +68,7 @@
 
 .opportunity-material-limits { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 @media(max-width:480px){ .opportunity-material-limits { grid-template-columns:1fr; } }
+
+/* Keep both ranking actions together at the bottom of each card. */
+.ranking-card .ranking-actions { margin-top:auto; padding-top:8px; display:flex; flex-direction:column; gap:8px; min-width:0; }
+.ranking-actions .opportunity-audit, .ranking-actions .site-action { margin:0; }

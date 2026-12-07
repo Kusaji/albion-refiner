@@ -1,3 +1,6 @@
+## v0.43.16
+- Align ranking card action buttons at the bottom regardless of warning content.
+
 ## v0.43.15
 - Add conservative safety ranking, input market history checks, stress-tested profit and persistent ranking order.
 - No order book dependency; historical sales are a proxy for liquidity.
