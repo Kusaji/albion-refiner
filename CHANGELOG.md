@@ -1,3 +1,6 @@
+## v0.43.20
+- Add randomized humorous scan messages with persistent opt-out and timer cleanup.
+
 ## v0.43.19
 - Show scan progress in a centered modal; close on success or failure.
 - Expand only the preferred ranking after scanning and scroll to its heading.
