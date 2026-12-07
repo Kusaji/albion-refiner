@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.43.2
+- Default to unlimited budget for new preferences; enlarge checkbox and hide capital input until unchecked.
+- Preserve previously saved budget preferences and skip hidden budget validation.
+
 ## v0.43.1
 - Show separate demand-adjusted and maximum-profit top three rankings.
 - Reject missing or zero market quotes before price adjustments.

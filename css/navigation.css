@@ -10,3 +10,7 @@
 @media(max-width:600px) { .tool-grid { grid-template-columns:1fr; } }
 
 .landing-tagline { text-align: center; }
+
+.opportunity-budget-toggle { display:flex; align-items:center; gap:12px; font-size:18px; font-weight:700; padding:12px 0; cursor:pointer; }
+.opportunity-budget-toggle input[type="checkbox"] { width:24px; height:24px; min-width:24px; margin:0; padding:0; flex:none; cursor:pointer; }
+#budgetFields[hidden] { display:none !important; }
