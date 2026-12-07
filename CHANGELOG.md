@@ -46,3 +46,6 @@
 
 ## v0.40.18
 - Enable transmutation routes by default for new users.
+
+## v0.43.0
+- Initial opportunity scanner with shared character profiles, budget and focus limits, live price batches and demand filtering. Standard and heart recipes only; transmutation and manual overrides deferred.
