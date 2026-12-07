@@ -1,0 +1,33 @@
+#severePriceDialog {
+  width: min(540px,calc(100% - 32px));
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--panel,#1b222c);
+  color: var(--text,#edf2f8);
+  border: 2px solid var(--negative,#ff9292);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 18px 80px #0009;
+}
+#severePriceDialog::backdrop {
+  background: #000b;
+}
+#severePriceDialog h2 {
+  color: var(--negative,#ff9292);
+  font-size: 21px;
+}
+#severePriceDialog p {
+  color: inherit;
+}
+#severePriceDialog .dialog-actions {
+  display: flex;
+  gap: 12px;
+}
+#severePriceDialog .dialog-actions button {
+  flex: 1;
+}
+#severePriceOK {
+  background: var(--accent,#bfa36b);
+  color: #151515;
+  font-weight: 700;
+}
