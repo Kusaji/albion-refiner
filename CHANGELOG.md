@@ -1,3 +1,6 @@
+## v0.43.23
+- Add native same-origin page transitions with a subtle content fade and rise, separate header and navigation snapshots, and reduced-motion support.
+
 ## v0.43.22
 - Share the calculator material favicon across all pages, including refresh, back navigation and cross-tab selection changes.
 - Default to 8.3 planks when no valid selection exists.
