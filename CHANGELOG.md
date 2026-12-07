@@ -1,3 +1,7 @@
+## v0.43.13
+- Replace .4 checkbox with persistent maximum tier and enchantment filters; migrate existing .4 preference.
+- Filter candidates before market requests and show active scan limits.
+
 ## v0.43.12
 - Replace nested calculation disclosures with explicit accessible buttons.
 - Expose batch acquisition quantities, station fees, net revenue, capital and expected economic profit; clarify return assumptions and ROI denominator.
