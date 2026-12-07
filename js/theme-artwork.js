@@ -7,18 +7,4 @@ function updateThemeArtwork() { setArt(themeArtwork[document.documentElement.dat
 updateThemeArtwork();
 document.getElementById("themePicker")?.addEventListener("change", updateThemeArtwork);
 
-const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let frame = 0;
-function updateParallax() {
-  frame = 0;
-  const rect = hero.getBoundingClientRect();
-  const offset = motion.matches ? 0 : Math.min(24, Math.max(0, -rect.top * 0.16));
-  hero.style.setProperty('--hero-offset', `${offset}px`);
-}
-function scheduleParallax() { if (!frame) frame = requestAnimationFrame(updateParallax); }
-window.addEventListener('scroll', scheduleParallax, { passive: true });
-window.addEventListener('resize', scheduleParallax);
-window.addEventListener('pageshow', scheduleParallax);
-motion.addEventListener('change', scheduleParallax);
-updateParallax();
 })();

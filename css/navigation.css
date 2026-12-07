@@ -110,7 +110,7 @@
 
 /* Decorative artwork motion; foreground content remains stationary. */
 .hero { isolation: isolate; }
-.hero::before { content: ""; position: absolute; inset: -24px 0; z-index: -1; pointer-events: none; background-image: var(--hero-art, none); background-size: cover; background-position: center; transform: translateY(var(--hero-offset, 0px)); }
+.hero::before { content: ""; position: absolute; inset: -24px 0; z-index: -1; pointer-events: none; background-image: var(--hero-art, none); background-size: cover; background-position: center; transform: translateY(0); }
 .character-frame { overflow: hidden; border-radius: 8px; border: 1px solid var(--controlborder,#455367); box-sizing: border-box; }
 .character-frame img { border: 0 !important; border-radius: 0 !important; }
 @media (max-width:600px) { .character-frame { max-width:300px; margin-inline:auto; } }
@@ -118,4 +118,8 @@
   .character-frame img { transition: transform 240ms ease-out; }
   .character-frame:hover img { transform: scale(1.08); }
 }
-@media (prefers-reduced-motion: reduce) { .hero::before { transform: none; inset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero::before { animation: hero-art-enter 800ms cubic-bezier(.2,.65,.3,1) both; }
+  @keyframes hero-art-enter { from { transform: translateY(-18px); } to { transform: translateY(0); } }
+}
+@media (prefers-reduced-motion: reduce) { .hero::before { animation: none; transform: none; } }

@@ -1,3 +1,6 @@
+## v0.43.27
+- Replace scroll-driven header parallax with an 800ms entrance pan from 18px above center; preserve artwork paths, portrait hover and reduced-motion support.
+
 ## v0.43.26
 - Fix header artwork URLs for the parallax layer on all pages, including GitHub Pages subpaths.
 
