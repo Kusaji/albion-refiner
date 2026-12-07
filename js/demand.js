@@ -24,8 +24,17 @@ function renderDemand(q) {
     host.replaceChildren();
     const cached = demandCache.get(out);
     const add = (tag, txt, parent = host) => { const el = document.createElement(tag); el.textContent = txt; parent.append(el); return el; };
+    const failure = demandError.get(out);
+    if (failure) {
+        const warning = add('div', '');
+        warning.className = 'demand-assessment moderate';
+        warning.setAttribute('role', 'status');
+        add('h3', failure.title, warning);
+        add('p', failure.message, warning);
+        add('p', cached ? 'Showing previously retrieved sales history. Demand estimates may be outdated.' : 'No historical sales data is available for this material. Demand cannot be assessed yet.', warning);
+    }
     if (!cached) {
-        add('p', demandPending.has(out) ? 'Fetching historical sales volume…' : demandError.get(out) || 'Select Calculate to retrieve historical sales volume.');
+        if (!failure) add('p', demandPending.has(out) ? 'Fetching historical sales volume…' : 'Select Calculate to retrieve historical sales volume.');
         return;
     }
     const city = meta.sale?.city || ($('sellCity').value !== 'auto' ? $('sellCity').value : null);
@@ -85,14 +94,14 @@ async function fetchDemand() { const id = out; if (demandPending.has(id))
     const url = 'https://west.albion-online-data.com/api/v2/stats/history/' + encodeURIComponent(id) + '.json?locations=' + encodeURIComponent(cities.join(',')) + '&qualities=1&time-scale=24&date=' + start + '&end_date=' + end;
     const r = await fetch(url, { signal: AbortSignal.timeout(15000), cache: 'no-store' });
     if (!r.ok)
-        throw Error('HTTP ' + r.status);
+        throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
     const rows = await r.json();
     if (!Array.isArray(rows))
         throw Error('Unexpected history response');
     demandCache.set(id, { rows: rows.filter(x => x.item_id === id), at: Date.now() });
 }
 catch (e) {
-    demandError.set(id, 'Historical volume unavailable: ' + e.message + '. Try Calculate again.');
+    demandError.set(id, e.status === 429 ? { title: 'Market history rate limit reached (HTTP 429)', message: 'Albion Online Data Project is temporarily limiting requests. Wait before selecting Calculate again.' } : e.status === 404 ? { title: 'Historical sales data unavailable', message: 'The provider could not find sales history for this material. Check the in-game market before refining.' } : { title: 'Unable to retrieve historical sales', message: 'The market history service could not complete the request. Check your connection or try Calculate again later.' });
 }
 finally {
     demandPending.delete(id);

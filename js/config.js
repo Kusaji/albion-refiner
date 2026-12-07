@@ -18,7 +18,7 @@ catch {
 } }
 function saveMeta() { save(ageKey, meta); }
 const item = (tier, type, ench) => `T${tier}_${type}${ench ? '_LEVEL' + ench + '@' + ench : ''}`;
-const heartEligible = () => t >= 4 && t <= 8 && e <= 3;
+const heartEligible = () => refiningHeartEligible(t,e);
 const tierFees = { 5: [781, 1563, 3125, 6250, 25000], 6: [1250, 2500, 5000, 16500, 66000], 7: [2500, 5000, 15750, 51975, 207900], 8: [5000, 15000, 47250, 155925, 779625] };
 const stoneTierFees = { 5: 1180, 6: 2640, 7: 5640, 8: 14080 };
 const enchantFees = { 4: [0, 1500, 3000, 6000, 24000], 5: [0, 2000, 4000, 8000, 32000], 6: [0, 3000, 6000, 19800, 79200], 7: [0, 4800, 15120, 49896, 199584], 8: [0, 14400, 45360, 149688, 748440] };
