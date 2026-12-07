@@ -19,3 +19,8 @@
 .opportunity-settings h3 { margin:0 0 12px; }
 .opportunity-settings .opportunity-help { font-size:13px; color:var(--muted,#b9c5d4); margin:8px 0; }
 #quantityFields[hidden] { display:none !important; }
+
+.opportunity-destiny > summary { display:block; width:fit-content; max-width:100%; margin:14px auto 0; padding:12px 24px; border:1px solid var(--controlborder,#455367); border-radius:6px; background:var(--button,#384657); color:var(--text,#edf2f8); text-align:center; cursor:pointer; list-style:none; }
+.opportunity-destiny > summary::-webkit-details-marker { display:none; }
+.opportunity-destiny > summary::after { position:static; float:none; margin-left:10px; }
+.opportunity-destiny[open] > summary { margin-bottom:14px; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.43.4
+- Add calculator-style focus slider and presets to Opportunity Finder.
+- Center Destiny Board disclosure as a button.
+
 ## v0.43.3
 - Group opportunity settings into character, budget, focus and collapsible advanced settings.
 - Show non-focus batch size only at zero focus; clarify daily market volume limit.
