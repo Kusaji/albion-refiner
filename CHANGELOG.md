@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.43.5
+- Persist Opportunity Finder settings on change, not only on scan.
+- Add Destiny Board save confirmation and collapse button; avoid rebuilding the table on each edit.
+
 ## v0.43.4
 - Add calculator-style focus slider and presets to Opportunity Finder.
 - Center Destiny Board disclosure as a button.

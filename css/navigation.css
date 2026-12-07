@@ -24,3 +24,7 @@
 .opportunity-destiny > summary::-webkit-details-marker { display:none; }
 .opportunity-destiny > summary::after { position:static; float:none; margin-left:10px; }
 .opportunity-destiny[open] > summary { margin-bottom:14px; }
+
+#saveOpportunitySpec { display:block; width:fit-content; margin:14px auto 0; padding:12px 24px; }
+#opportunitySpecStatus { text-align:center; margin:10px 0 0; }
+#opportunitySpecStatus[hidden] { display:none; }
