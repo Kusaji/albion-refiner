@@ -1,3 +1,9 @@
+## v0.43.10
+- Make Opportunity Finder configuration and ranking subsections independently collapsible; keep scan controls accessible.
+
+## v0.43.9
+- Center scan status and show stage-specific progress bars based on completed market requests.
+
 ## v0.43.8
 - Default .4 enchanted materials to disabled; retain stale-price inclusion by default and preserve saved preferences.
 

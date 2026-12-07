@@ -42,3 +42,19 @@
 @media(max-width:800px){ .ranking-grid { grid-template-columns:1fr; } }
 
 .opportunity-stale-warning { border: 1px solid #c58a32; border-radius: 6px; padding: 10px; color: inherit; font-weight: 600; }
+
+.scan-progress {max-width:640px;margin:18px auto 0;text-align:center;}
+.scan-progress[hidden]{display:none!important;}
+.scan-progress progress{display:block;width:100%;height:16px;accent-color:var(--accent,#9ed9ef);border:0;border-radius:999px;overflow:hidden;background:var(--control,#101e2a);}
+.scan-progress progress::-webkit-progress-bar{background:var(--control,#101e2a);border-radius:999px;}
+.scan-progress progress::-webkit-progress-value{background:var(--accent,#9ed9ef);border-radius:999px;transition:width .2s ease;}
+.scan-progress progress::-moz-progress-bar{background:var(--accent,#9ed9ef);border-radius:999px;}
+#scanProgressCount,#scanStatus{text-align:center;}
+#scanProgressCount{margin-top:6px;font-size:13px;color:var(--muted);}
+
+/* Collapsible opportunity sections, matching calculator disclosure controls. */
+ details.opportunity-settings > summary { position:relative; cursor:pointer; padding-right:28px; margin:0; }
+ details.opportunity-settings[open] > summary { margin-bottom:12px; }
+ details.opportunity-settings > summary::after { content:"+"; }
+ details.opportunity-settings[open] > summary::after { content:"\2212"; }
+ details.opportunity-settings > summary:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
