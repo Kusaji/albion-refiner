@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.43.3
+- Group opportunity settings into character, budget, focus and collapsible advanced settings.
+- Show non-focus batch size only at zero focus; clarify daily market volume limit.
+
 ## v0.43.2
 - Default to unlimited budget for new preferences; enlarge checkbox and hide capital input until unchecked.
 - Preserve previously saved budget preferences and skip hidden budget validation.
