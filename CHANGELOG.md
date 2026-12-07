@@ -1,3 +1,10 @@
+## v0.43.7
+- Expose persistent .4 and stale-price preferences, default enabled for new settings.
+- Warn on results using quotes at least eight hours old.
+
+## v0.43.6
+- Responsive three-column opportunity cards and persistent ranking section order.
+
 # Changelog
 
 ## v0.43.5

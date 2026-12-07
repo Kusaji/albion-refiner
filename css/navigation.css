@@ -28,3 +28,17 @@
 #saveOpportunitySpec { display:block; width:fit-content; margin:14px auto 0; padding:12px 24px; }
 #opportunitySpecStatus { text-align:center; margin:10px 0 0; }
 #opportunitySpecStatus[hidden] { display:none; }
+
+.ranking-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.ranking-section { background:transparent; }
+.ranking-card { min-width:0; padding:14px; overflow-wrap:anywhere; }
+.ranking-card h3 { margin:0 0 8px; }
+.ranking-card p { margin:8px 0; font-size:14px; }
+.ranking-card .pos { font-size:17px; }
+.ranking-metrics { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7px; font-size:13px; margin:10px 0; }
+.ranking-metrics dt { color:var(--muted); }
+.ranking-metrics dd { margin:0; text-align:right; font-weight:600; }
+.ranking-card .site-action { padding:10px 6px; font-size:13px; }
+@media(max-width:800px){ .ranking-grid { grid-template-columns:1fr; } }
+
+.opportunity-stale-warning { border: 1px solid #c58a32; border-radius: 6px; padding: 10px; color: inherit; font-weight: 600; }
