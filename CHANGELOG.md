@@ -1,3 +1,7 @@
+## v0.43.21
+- Rotate loading jokes at stage changes after five seconds, or after ten seconds during longer stages.
+- Clarify the financial advice joke refers to a video game.
+
 ## v0.43.20
 - Add randomized humorous scan messages with persistent opt-out and timer cleanup.
 
