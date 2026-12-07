@@ -1,0 +1,9 @@
+@media(max-width:600px) {
+  .creator-footer {
+    grid-template-columns: minmax(0,1fr)!important;
+  }
+  .creator-footer img {
+    max-width: 300px;
+    justify-self: center;
+  }
+}
