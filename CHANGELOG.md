@@ -1,3 +1,6 @@
+## v0.43.33
+- Show readable market demand errors, including rate limits, and retain cached historical sales with an explicit warning.
+
 ## v0.43.32
 - Transfer Finder quote snapshot and baseline settings to Calculator; add shared request cache and rate-limit warning.
 
