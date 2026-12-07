@@ -1,3 +1,6 @@
+## v0.43.18
+- Add return-to-top buttons to all three ranking sections; collapse all rankings on activation and reopen on a new scan.
+
 ## v0.43.17
 - Group opportunity metrics and calculation breakdown into labeled subsections.
 

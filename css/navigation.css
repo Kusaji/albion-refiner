@@ -78,3 +78,5 @@
 .ranking-group h4 { margin:0 0 7px; font-size:13px; color:var(--accent); font-weight:700; }
 .ranking-group .ranking-metrics { margin:0 0 6px; }
 .ranking-card .ranking-audit-note { font-size:12px; color:var(--muted); line-height:1.5; }
+
+.ranking-return-top { display: block; width: 100%; margin-top: 16px; text-align: center; }
