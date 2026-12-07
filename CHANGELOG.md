@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.42.2
+- Center the homepage community tagline beneath the tool cards.
+
 ## v0.42.1
 - Share theme-specific header artwork across all three pages, including immediate appearance changes.
 

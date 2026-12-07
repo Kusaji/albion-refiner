@@ -8,3 +8,5 @@
 .tool-card { display:flex; flex-direction:column; padding:20px; border:1px solid var(--border,#34404e); border-radius:10px; background:var(--input,#10151c); }
 .tool-card .site-action { margin-top:auto; }
 @media(max-width:600px) { .tool-grid { grid-template-columns:1fr; } }
+
+.landing-tagline { text-align: center; }
