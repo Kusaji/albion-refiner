@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.42.1
+- Share theme-specific header artwork across all three pages, including immediate appearance changes.
+
 ## v0.42.0
 - Introduce homepage, dedicated calculator page and Opportunity Finder placeholder.
 - Add shared navigation and theme preferences; retain calculator storage keys and calculation scripts.
