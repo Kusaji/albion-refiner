@@ -8,13 +8,14 @@ function calc() {
     v.method = $('method').value;
     v.recipe = $('recipe').value;
     save(key, { ...read(key), ...v });
+    const session = sessionSettings(), noFocus = session.focus === 0, returnKey = noFocus ? 'rr0' : 'rr', sessionLabel = noFocus ? 'No focus' : fmt(session.focus) + ' focus';
     const estimate = estimatedFocus();
     $('focus').placeholder = 'Estimated: ' + estimate + ' (optional)';
     $('focusEstimate').textContent = 'Estimated focus per unit: ' + estimate + ' (before manual override).';
     const focusOverridden = v.focus !== null;
     if (!focusOverridden)
         v.focus = estimate;
-    $('focusSummary').textContent = 'Focus: ' + v.focus + ' / unit' + (focusOverridden ? ' (manual override — Destiny Board not applied)' : ' (estimated)');
+    $('focusSummary').textContent = noFocus ? 'No focus used — Destiny Board not applied' : 'Focus: ' + v.focus + ' / unit' + (focusOverridden ? ' (manual override — Destiny Board not applied)' : ' (estimated)');
     const activeLevel = $('spec-' + $('family').value + '-' + t).value;
     $('activeCraftName').textContent = t + '.' + e + ' ' + f[3].charAt(0).toUpperCase() + f[3].slice(1);
     const craftIcon = $('activeCraftIcon');
@@ -25,7 +26,7 @@ function calc() {
     }
     craftIcon.onerror = () => craftIcon.hidden = true;
     $('activeSpec').textContent = 'Specialization: T' + t + ' · ' + activeLevel + ' / 100';
-    $('activeSpecFocus').textContent = 'Focus: ' + v.focus + ' / unit' + (focusOverridden ? ' (manual override — Destiny Board not applied)' : ' (estimated)');
+    $('activeSpecFocus').textContent = noFocus ? 'No focus used — Destiny Board not applied' : 'Focus: ' + v.focus + ' / unit' + (focusOverridden ? ' (manual override — Destiny Board not applied)' : ' (estimated)');
     let has = (...ks) => ks.every(k => v[k] != null && Number.isFinite(v[k]) && v[k] >= 0);
     let rates = { buy: has('log', 'buyfee') && v.log > 0 ? v.log * (1 + v.buyfee / 100) : null, instant: $('allowInstant').checked && has('instant') && v.instant > 0 ? v.instant : null }, labels = { buy: ((meta.log?.source?.includes('historical') || meta.log?.source?.includes('opposite-order')) ? 'Estimated buy order' : 'Buy order') + ' (' + cityLabel('log') + ')', instant: (meta.instant?.source === 'Albion Online Data Project historical sales average' ? 'Historical acquisition estimate' : 'Instant purchase') + ' (' + cityLabel('instant') + ')' };
     if (has('multiplier'))
@@ -43,7 +44,6 @@ function calc() {
     const requested = v.method;
     let selected = (v.method === 'auto') ? Object.keys(rates).filter(k => rates[k] !== null).sort((a, b) => rates[a] - rates[b])[0] || 'buy' : v.method;
     v.method = selected;
-    const session = sessionSettings(), noFocus = session.focus === 0, returnKey = noFocus ? 'rr0' : 'rr', sessionLabel = noFocus ? 'No focus' : fmt(session.focus) + ' focus';
     let baseReturn = Math.min(100, v[returnKey]) / 100, daily = [10, 20].includes(v.dailyBonus) ? v.dailyBonus : 0, r = daily === 0 ? baseReturn : baseReturn === 1 ? 1 : 1 - 1 / (1 / (1 - baseReturn) + daily / 100), station = v.stationRate * v.nutrition / 100, hr = v.heartReturns === 1 ? r : 0, heart = heartEligible() && (v.recipe === 'heart' || v.recipe === 'auto' && has('heart', 'heartQty', 'heartRaw', 'rawQty') && v.heart > 0 && v.heartQty > 0 && v.heartRaw > 0 && (v.rawQty - v.heartRaw) * (rates[selected] ?? 0) * (1 - r) > v.heart * v.heartQty * (1 - hr)), n = heart ? v.heartRaw : v.rawQty, h = heart ? v.heartQty : 0;
     let ready = has('lowerQty', returnKey, 'stationRate', 'nutrition', 'sale', 'sellfee', heart ? 'heartRaw' : 'rawQty') && v.sale > 0 && n > 0 && (v.lowerQty === 0 || has('lower') && v.lower > 0) && (!heart || has('heartQty', 'heart') && h > 0 && v.heart > 0);
     let required = ['sale', 'sellfee', returnKey, 'stationRate', 'nutrition', 'lowerQty', heart ? 'heartRaw' : 'rawQty'];
@@ -78,12 +78,19 @@ function calc() {
     const primaryProfit = primaryDirect ? d : p, alternativeProfit = primaryDirect ? p : d, lossAlert = $('lossAlert');
     const resultState = !Number.isFinite(primaryProfit) || !Number.isFinite(c) || c <= 0 ? 'unknown' : primaryProfit < 0 ? 'loss' : primaryProfit / c <= 0.02 ? 'near' : 'profit';
     $('profitOverview').dataset.result = resultState;
-    $('profitState').textContent = resultState === 'unknown' ? 'Awaiting valid prices' : `${resultState === 'loss' ? 'Net loss' : resultState === 'near' ? 'Near break-even' : 'Profitable'} · ROI ${(primaryProfit / c * 100).toFixed(2)}%`;
+    $('profitState').textContent = resultState === 'unknown' ? 'Awaiting valid prices' : `${resultState === 'loss' ? 'Net loss' : resultState === 'near' ? 'Near break-even' : 'Profitable'} · ${noFocus ? 'Non-focus refining · ' : ''}ROI ${(primaryProfit / c * 100).toFixed(2)}%`;
     $('profitOverview').dataset.profitable = String(Number.isFinite(primaryProfit) && primaryProfit > 0);
     lossAlert.hidden = !(Number.isFinite(primaryProfit) && primaryProfit < 0);
     $('lossAmount').textContent = lossAlert.hidden ? '' : `Selected ${heart ? f[6] : 'standard'} recipe · ${primaryDirect ? 'Direct trade' : 'Marketplace'}: estimated loss of ${fmt(-primaryProfit)} silver per unit${q !== null && q > 0 ? ' · ' + fmt(-primaryProfit * q) + ' silver this session' : ''}.`;
     $('lossAdvice').textContent = lossAlert.hidden ? '' : (Number.isFinite(alternativeProfit) && alternativeProfit >= 0 ? 'The alternative selling method is not projected to lose silver. Review it before buying materials. ' : '') + 'Verify market prices, recipe and fees before committing silver.';
-    $('metrics').innerHTML = renderMetrics([['Expected session profit', primaryProfit === null || q === null ? null : primaryProfit * q], ...(primaryDirect ? [metrics[2], metrics[0], metrics[3], metrics[1]] : [metrics[0], metrics[2], metrics[1], metrics[3]])]);
+    const actualMetrics = [['Expected session profit', primaryProfit === null || q === null ? null : primaryProfit * q], ...(primaryDirect ? [metrics[2], metrics[0]] : [metrics[0], metrics[2]])];
+    const projectionMetrics = primaryDirect ? [metrics[3], metrics[1]] : [metrics[1], metrics[3]];
+    if (session.focus !== 30000) for (const metric of projectionMetrics) metric[0] = metric[0].replace('profit per 30,000 focus', 'projected profit with 30,000 focus');
+    $('metrics').innerHTML = renderMetrics(noFocus ? actualMetrics : [...actualMetrics, ...projectionMetrics]);
+    const focusComparison = $('focusComparison');
+    if (!noFocus || focusComparison.hidden) focusComparison.open = false;
+    focusComparison.hidden = !noFocus;
+    $('focusComparisonMetrics').innerHTML = noFocus ? renderMetrics(projectionMetrics) : '';
     const comparison = $('heartOverview');
     $('recipeAlternatives').hidden = !heartEligible();
     comparison.innerHTML = '';

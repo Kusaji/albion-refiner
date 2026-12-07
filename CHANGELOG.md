@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.41.5
+- Move hypothetical 30,000-focus profits into a collapsed comparison for zero-focus sessions.
+- Label partial-focus projections and clarify no-focus specialization status; preserve actual session calculations and price warnings.
+
 ## v0.41.4
 - Add persistent 0–30,000 session focus, presets and custom no-focus output quantity.
 - Scale session output, shopping, demand, investment and profit; retain focused 30,000 benchmark.

@@ -1663,3 +1663,6 @@ html[data-theme="light"] .demand-assessment.poor {
 .spec-character-actions {display:flex;gap:8px;flex-wrap:wrap;}
 .spec-character-actions button {flex:1 1 120px;width:auto;}
 .spec-controls :disabled, .spec-table input:disabled, #saveSpec:disabled {opacity:.65;cursor:default;}
+
+/* Focus comparison cards use natural grid order. */
+#focusComparisonMetrics > .metric { grid-row: auto; grid-column: auto; }

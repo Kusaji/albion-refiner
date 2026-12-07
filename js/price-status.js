@@ -78,7 +78,7 @@ function renderUsedPrices() {
     freshness.className = bad ? (severe ? 'severe' : 'stale') : 'fresh';
     $('priceProjectHelp').hidden = !bad;
     $('metrics').dataset.unreliable = String(bad);
-    $('metrics').querySelectorAll('.reliability-caption').forEach(x => x.remove());
+    document.querySelectorAll('#metrics .reliability-caption, #focusComparisonMetrics .reliability-caption').forEach(x => x.remove());
     document.querySelectorAll('.capital-reliability').forEach(x => x.remove());
     if (bad) {
         const title = document.createElement('strong'), detail = document.createElement('div'), action = document.createElement('strong'), button = document.createElement('button');
@@ -94,7 +94,7 @@ function renderUsedPrices() {
             if (p.tagName === 'DETAILS')
                 p.open = true; setTimeout(() => { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); el.classList.add('outdated-target'); setTimeout(() => el.classList.remove('outdated-target'), 1800); }, 260); };
         alert.append(title, detail, action, button);
-        for (const card of $('metrics').children) {
+        for (const card of document.querySelectorAll('#metrics > .metric, #focusComparisonMetrics > .metric')) {
             const caption = document.createElement('div');
             caption.className = 'reliability-caption';
             caption.textContent = 'Estimate based on ' + (oldest ? 'outdated' : 'unverified') + ' prices';
