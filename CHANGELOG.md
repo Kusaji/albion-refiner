@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.41.6
+- Expand the final profit card across both columns when the card count is odd; use natural card order.
+
 ## v0.41.5
 - Move hypothetical 30,000-focus profits into a collapsed comparison for zero-focus sessions.
 - Label partial-focus projections and clarify no-focus specialization status; preserve actual session calculations and price warnings.
