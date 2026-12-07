@@ -80,3 +80,11 @@
 .ranking-card .ranking-audit-note { font-size:12px; color:var(--muted); line-height:1.5; }
 
 .ranking-return-top { display: block; width: 100%; margin-top: 16px; text-align: center; }
+
+/* Centered scan modal, using native dialog focus management. */
+.scan-modal { position:fixed; inset:0; margin:auto; width:min(480px,calc(100% - 32px)); max-width:calc(100% - 32px); box-sizing:border-box; padding:24px; border:1px solid var(--controlborder,#455367); border-radius:12px; background:var(--input,#101e2a); color:var(--text,#edf2f8); text-align:center; }
+.scan-modal:not([open]) { display:none; }
+.scan-modal::backdrop { background:rgba(0,0,0,.65); }
+.scan-modal h2 { margin:0 0 14px; }
+.scan-modal-note { font-size:13px; color:var(--muted); margin-bottom:0; }
+.ranking-section { scroll-margin-top:24px; }

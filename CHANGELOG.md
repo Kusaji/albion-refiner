@@ -1,3 +1,7 @@
+## v0.43.19
+- Show scan progress in a centered modal; close on success or failure.
+- Expand only the preferred ranking after scanning and scroll to its heading.
+
 ## v0.43.18
 - Add return-to-top buttons to all three ranking sections; collapse all rankings on activation and reopen on a new scan.
 
