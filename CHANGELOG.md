@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.43.1
+- Show separate demand-adjusted and maximum-profit top three rankings.
+- Reject missing or zero market quotes before price adjustments.
+- Display demand coverage and output share in both rankings.
+
 ## v0.42.2
 - Center the homepage community tagline beneath the tool cards.
 
