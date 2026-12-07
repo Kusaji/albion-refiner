@@ -1,3 +1,9 @@
+## v0.43.30
+- Standardize Albion Refiner branding across all page headers and browser tab titles.
+
+## v0.43.29
+- Add shared 250 ms ease-out return-to-top animation; collapse sections after scrolling to avoid layout jumps. Respect reduced motion.
+
 ## v0.43.28
 - Reframe default dragon header artwork toward the top to reveal its head, retaining entrance animation and city theme framing.
 

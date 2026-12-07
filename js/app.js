@@ -48,14 +48,14 @@ $('seeShoppingList').addEventListener('click', () => openResultSection('material
 $('viewMarketPrices').addEventListener('click', () => openResultSection('prices'));
 $('takeDeeperDive').addEventListener('click', () => openResultSection('deeperDive'));
 $('aboutApp').addEventListener('click', () => $('appFooter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
-function backToMaterialSelection() { const top = $('materialSelection'); for (const section of document.querySelectorAll('details')) {
+function backToMaterialSelection() { window.animateScrollTop(() => { const top = $('materialSelection'); for (const section of document.querySelectorAll('details')) {
     section.open = section === top;
     try {
         if (section.id)
             localStorage.setItem('albion-section-' + section.id, String(section.open));
     }
     catch (e) { }
-} top.querySelector('summary').focus({ preventScroll: true }); requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })); }
+} top.querySelector('summary').focus({ preventScroll: true }); }); }
 for (const panel of document.querySelectorAll('details.panel:not(#materialSelection)')) {
     const btn = document.createElement('button');
     btn.type = 'button';

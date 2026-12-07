@@ -73,8 +73,9 @@ $('rankingOrder').addEventListener('change',()=>{save('albion-opportunity-rankin
 
 // Collapse every ranking before returning to the page top.
 document.querySelectorAll(".ranking-return-top").forEach(button => button.addEventListener("click", () => {
+  window.animateScrollTop(() => {
   document.querySelectorAll("#rankingSections .ranking-section").forEach(section => { section.open = false; });
-  document.getElementById("top").scrollIntoView({behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start"});
+  });
 }));
 
 $('scanProgress').addEventListener('cancel',event=>event.preventDefault());
