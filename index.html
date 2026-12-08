@@ -1,5 +1,12 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Albion Refiner | Refine smarter</title><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/navigation.css"><link id="materialFavicon" rel="icon" type="image/png"><script src="js/material-favicon.js"></script><script src="js/theme-init.js"></script><script src="js/scroll-top.js"></script></head><body><main id="top">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Albion Refiner | Refine smarter</title><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/navigation.css"><link id="materialFavicon" rel="icon" type="image/png"><script src="js/material-favicon.js"></script><script src="js/theme-init.js"></script><script src="js/scroll-top.js"></script>
+<script>
+  if (/^https?:$/.test(location.protocol) && location.pathname.endsWith('/index.html')) {
+    const homePath = location.pathname.slice(0, -'index.html'.length);
+    history.replaceState(history.state, '', homePath + location.search + location.hash);
+  }
+</script>
+</head><body><main id="top">
 <nav class="site-nav" aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="calculator.html">Calculator</a><a href="opportunities.html">Opportunity Finder</a></nav>
 <header class="hero"><div class="hero-copy"><small>ALBION ONLINE / AMERICAS</small><h1>Albion Refiner <small class="release-version">v0.44.1</small></h1><p>Refine smarter</p></div></header>
 <section class="panel landing-intro"><h2>Make informed refining decisions</h2><p>Compare material costs, market prices and focus efficiency using community-powered market data.</p><div class="tool-grid"><article class="tool-card"><h2>Refining Calculator</h2><p>Calculate profit, material requirements, acquisition routes and focus efficiency for a selected material.</p><a class="site-action primary" href="calculator.html">Open calculator →</a></article><article class="tool-card"><h2>Opportunity Finder</h2><p>Find the most worthwhile refining opportunities based on character specialization, prices and market demand.</p><a class="site-action" href="opportunities.html">View opportunity finder →</a></article></div><p class="landing-tagline">Free. Open source. Community powered.</p></section>
