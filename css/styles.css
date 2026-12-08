@@ -1667,13 +1667,23 @@ html[data-theme="light"] .demand-assessment.poor {
 /* Focus comparison cards use natural grid order. */
 #focusComparisonMetrics > .metric { grid-row: auto; grid-column: auto; }
 
-/* Fill the final row when a two-column profit grid has an odd card count. */
+/* Place session profit above paired per-unit and benchmark cards. */
 #metrics > .metric,
 #focusComparisonMetrics > .metric {
   grid-row: auto;
   grid-column: auto;
 }
-#metrics > .metric:last-child:nth-child(odd),
+#metrics > .metric:first-child {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+#metrics > .metric:first-child > small {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
 #focusComparisonMetrics > .metric:last-child:nth-child(odd) {
   grid-column: 1 / -1;
 }

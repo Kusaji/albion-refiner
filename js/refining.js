@@ -74,7 +74,7 @@ function calc() {
     const consumed = q === null ? null : noFocus ? 0 : q * v.focus;
     renderDemand(q);
     let metrics = [['Market: profit per unit', p], ['Market: profit per 30,000 focus', benchmarkCost === null || benchmarkQ === null ? null : (rev - benchmarkCost) * benchmarkQ], ['Direct trade (-' + discount + '%): profit per unit', d], ['Direct trade (-' + discount + '%): profit per 30,000 focus', benchmarkCost === null || benchmarkQ === null ? null : (v.sale * directFactor - benchmarkCost) * benchmarkQ]];
-    const renderMetrics = items => items.map(([l, x]) => `<div class="metric"><small>${l}</small><strong class="${x === null ? '' : x >= 0 ? 'pos' : 'neg'}">${x === null ? '—' : fmt(x)}</strong></div>`).join('');
+    const renderMetrics = items => items.map(([l, x, badge]) => `<div class="metric"><small>${l}${badge ? ` <span class="selling-method-badge">${badge}</span>` : ''}</small><strong class="${x === null ? '' : x >= 0 ? 'pos' : 'neg'}">${x === null ? '—' : fmt(x)}</strong></div>`).join('');
     const primaryProfit = primaryDirect ? d : p, alternativeProfit = primaryDirect ? p : d, lossAlert = $('lossAlert');
     const resultState = !Number.isFinite(primaryProfit) || !Number.isFinite(c) || c <= 0 ? 'unknown' : primaryProfit < 0 ? 'loss' : primaryProfit / c <= 0.02 ? 'near' : 'profit';
     $('profitOverview').dataset.result = resultState;
@@ -83,8 +83,10 @@ function calc() {
     lossAlert.hidden = !(Number.isFinite(primaryProfit) && primaryProfit < 0);
     $('lossAmount').textContent = lossAlert.hidden ? '' : `Selected ${heart ? f[6] : 'standard'} recipe · ${primaryDirect ? 'Direct trade' : 'Marketplace'}: estimated loss of ${fmt(-primaryProfit)} silver per unit${q !== null && q > 0 ? ' · ' + fmt(-primaryProfit * q) + ' silver this session' : ''}.`;
     $('lossAdvice').textContent = lossAlert.hidden ? '' : (Number.isFinite(alternativeProfit) && alternativeProfit >= 0 ? 'The alternative selling method is not projected to lose silver. Review it before buying materials. ' : '') + 'Verify market prices, recipe and fees before committing silver.';
-    updatePremiumPayback(primaryProfit === null || q === null ? null : primaryProfit * q);
-    const actualMetrics = [['Expected session profit', primaryProfit === null || q === null ? null : primaryProfit * q], ...(primaryDirect ? [metrics[2], metrics[0]] : [metrics[0], metrics[2]])];
+    const dailyQuantity = q === null || noFocus ? q : Math.floor(Math.min(session.focus, 10000) / v.focus);
+    updatePremiumPayback(primaryProfit === null || dailyQuantity === null ? null : primaryProfit * dailyQuantity);
+    const sellingMethod = primaryDirect ? `Direct trade (-${discount}%)` : 'Marketplace';
+    const actualMetrics = [['Expected session profit', primaryProfit === null || q === null ? null : primaryProfit * q, sellingMethod], ...(primaryDirect ? [metrics[2], metrics[0]] : [metrics[0], metrics[2]])];
     const projectionMetrics = primaryDirect ? [metrics[3], metrics[1]] : [metrics[1], metrics[3]];
     if (session.focus !== 30000) for (const metric of projectionMetrics) metric[0] = metric[0].replace('profit per 30,000 focus', 'projected profit with 30,000 focus');
     $('metrics').innerHTML = renderMetrics(noFocus ? actualMetrics : [...actualMetrics, ...projectionMetrics]);

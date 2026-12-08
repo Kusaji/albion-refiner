@@ -41,6 +41,15 @@ function setup() {
     meta = read(ageKey);
     if (legacy && !Object.keys(meta).length)
         meta = read('albion-refine-price-meta-v1');
+    if (legacy) {
+        // Remove old example prices saved before a market quote or manual entry.
+        const examples = { log: 235033, instant: 274948, lower: 274486, heart: 31980, sale: 714997, raw7: 73195, raw8: 62014 };
+        for (const [field, value] of Object.entries(examples)) {
+            const price = meta[field];
+            if (Number(saved[field]) === value && !price?.stamp && !price?.manual && !price?.locked)
+                delete saved[field];
+        }
+    }
     for (const m of Object.values(meta)) {
         if (m && typeof m.source === 'string')
             m.source = m.source.replace('A' + 'ODP', 'Albion Online Data Project');
@@ -82,15 +91,14 @@ function setup() {
     }
     else
         row.append(l, input); $(section).append(row); }
-    function market(k, label, def, section, id, city, side, offset, ench) { add(k, label, def, section, id, ench); marketMap.push([k, id, city, side, offset]); }
-    const val = x => legacy ? x : null;
-    market('log', `${t}.${e} ${f[2]} buy order`, val(235033), 'market', raw, f[4], 'buy', 1, e);
+    function market(k, label, section, id, city, side, offset, ench) { add(k, label, null, section, id, ench); marketMap.push([k, id, city, side, offset]); }
+    market('log', `${t}.${e} ${f[2]} buy order`, 'market', raw, f[4], 'buy', 1, e);
     if ($('allowInstant').checked)
-        market('instant', `${t}.${e} ${f[2]} instant purchase`, val(274948), 'market', raw, f[4], 'sell', 0, e);
-    market('lower', `${prev} instant purchase`, val(274486), 'market', lower, f[5], 'sell', 0, lowerEnchant);
+        market('instant', `${t}.${e} ${f[2]} instant purchase`, 'market', raw, f[4], 'sell', 0, e);
+    market('lower', `${prev} instant purchase`, 'market', lower, f[5], 'sell', 0, lowerEnchant);
     if (heartEligible())
-        market('heart', `${f[6]} instant purchase (${f[4]})`, val(31980), 'market', heart, f[4], 'sell', 0, 0);
-    market('sale', `${name} sell order`, val(714997), 'market', out, f[5], 'sell', -1, e);
+        market('heart', `${f[6]} instant purchase (${f[4]})`, 'market', heart, f[4], 'sell', 0, 0);
+    market('sale', `${name} sell order`, 'market', out, f[5], 'sell', -1, e);
     let methods = [['auto', 'Automatically choose cheapest'], ['buy', 'Buy order'], ...($('allowInstant').checked ? [['instant', 'Instant purchase']] : [])];
     paths = {};
     if ($('enableTrans').checked) {
@@ -101,7 +109,7 @@ function setup() {
                 if (i === t && j === e)
                     continue;
                 let k = i === t - 1 && j === e ? 'raw7' : i === t && j === e - 1 ? 'raw8' : `raw_${i}_${j}`, method = k === 'raw7' ? 'trans' : k === 'raw8' ? 'trans8' : k, override = method === 'trans' ? 'trans' : method === 'trans8' ? 'trans8' : 'fee_' + k;
-                market(k, `${i}.${j} ${f[2]} buy order`, k === 'raw7' ? val(73195) : k === 'raw8' ? val(62014) : null, 'source', item(i, f[0], j), f[4], 'buy', 1, j);
+                market(k, `${i}.${j} ${f[2]} buy order`, 'source', item(i, f[0], j), f[4], 'buy', 1, j);
                 add(override, `${i}.${j} → ${t}.${e} total fee override (optional)`, null, 'source');
                 paths[method] = { i, j, k, override };
                 methods.push([method, `Transmute ${i}.${j}`]);

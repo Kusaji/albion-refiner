@@ -54,7 +54,7 @@
   padding:0;
   list-style:none;
 }
-.opportunity-badges li {
+.opportunity-badges li, .selling-method-badge {
   padding:2px 7px;
   border:1px solid #765d37;
   border-radius:999px;
