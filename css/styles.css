@@ -596,6 +596,35 @@ input.missing-required:focus {
   text-align: center;
   padding: 8px;
 }
+@media (max-width: 700px) {
+  .spec-table {
+    min-width: 0;
+    table-layout: fixed;
+  }
+  .spec-table th,
+  .spec-table td {
+    padding: 6px 2px;
+  }
+  .spec-table th:first-child {
+    width: 29%;
+  }
+  .spec-table td:first-child {
+    overflow-wrap: anywhere;
+    padding-right: 4px;
+  }
+  .spec-table input {
+    min-width: 0;
+    min-height: 40px;
+    padding: 4px 0;
+    font-size: 16px;
+    appearance: textfield;
+  }
+  .spec-table input::-webkit-inner-spin-button,
+  .spec-table input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
 .active-spec {
   background: var(--active,#252f3b);
 }
