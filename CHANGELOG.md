@@ -1,3 +1,15 @@
+## v0.5 — Premium Payback & Market Demand
+
+Albion Refiner v0.5 makes it easier to compare refining opportunities, see how a batch compares with reported sales, and estimate how long refining profits could take to cover Premium on Albion Americas.
+
+- **Premium payback** shows the estimated silver cost, break-even day, and projected profit after Premium for 30-day and 360-day packages. Focus-based projections use up to 10,000 focus per day. The Calculator still uses your selected focus budget for the current session.
+- **Market demand** compares the refining city, selling city, and combined Royal Cities. The bars show how many units fit within a reported average day of sales and how many exceed it. Sales history shows the most recent reported UTC day with its date.
+- **Profit Overview** highlights your expected session profit and selected selling method. Recipe comparisons now show item icons, and a small knight reacts to your ROI.
+- **Opportunity Finder** badges highlight leaders in profit, silver per focus, ROI, starting capital, safety, and reported market demand.
+- **Navigation and pricing** updates add a clean homepage URL, a shared knight favicon, and a subtle hover glow. The Calculator no longer fills in old 8.3 wood example prices when quotes are missing.
+
+Estimates depend on the prices, fees, and sales volume available to you in-game.
+
 ## v0.44.1 — Opportunity Finder badges
 
 - Highlight leaders in profit, silver per focus, ROI, starting capital, safety score and reported market demand within each ranking.
