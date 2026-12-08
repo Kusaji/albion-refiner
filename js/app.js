@@ -46,6 +46,7 @@ $('seeRefiningOutput').addEventListener('click', () => openResultSection('refini
 $('seeMarketDemand').addEventListener('click', () => openResultSection('marketDemand'));
 $('seeShoppingList').addEventListener('click', () => openResultSection('materials'));
 $('viewMarketPrices').addEventListener('click', () => openResultSection('prices'));
+$('viewPremiumPayback').addEventListener('click', () => openResultSection('premiumPayback'));
 $('takeDeeperDive').addEventListener('click', () => openResultSection('deeperDive'));
 $('aboutApp').addEventListener('click', () => $('appFooter').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
 function backToMaterialSelection() { window.animateScrollTop(() => { const top = $('materialSelection'); for (const section of document.querySelectorAll('details')) {
