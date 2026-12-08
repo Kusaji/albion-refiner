@@ -83,6 +83,7 @@ function calc() {
     lossAlert.hidden = !(Number.isFinite(primaryProfit) && primaryProfit < 0);
     $('lossAmount').textContent = lossAlert.hidden ? '' : `Selected ${heart ? f[6] : 'standard'} recipe · ${primaryDirect ? 'Direct trade' : 'Marketplace'}: estimated loss of ${fmt(-primaryProfit)} silver per unit${q !== null && q > 0 ? ' · ' + fmt(-primaryProfit * q) + ' silver this session' : ''}.`;
     $('lossAdvice').textContent = lossAlert.hidden ? '' : (Number.isFinite(alternativeProfit) && alternativeProfit >= 0 ? 'The alternative selling method is not projected to lose silver. Review it before buying materials. ' : '') + 'Verify market prices, recipe and fees before committing silver.';
+    updatePremiumPayback(primaryProfit === null || q === null ? null : primaryProfit * q);
     const actualMetrics = [['Expected session profit', primaryProfit === null || q === null ? null : primaryProfit * q], ...(primaryDirect ? [metrics[2], metrics[0]] : [metrics[0], metrics[2]])];
     const projectionMetrics = primaryDirect ? [metrics[3], metrics[1]] : [metrics[1], metrics[3]];
     if (session.focus !== 30000) for (const metric of projectionMetrics) metric[0] = metric[0].replace('profit per 30,000 focus', 'projected profit with 30,000 focus');

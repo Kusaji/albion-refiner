@@ -151,6 +151,15 @@
 </details><button type="button" id="takeDeeperDive" class="result-next">Take a deeper dive ↓</button>
 <button type="button" id="aboutApp" class="back-top" aria-controls="appFooter">About the app (?)</button>
 </details>
+<details class="panel" id="premiumPayback"><summary>Premium payback <small>30-day and 360-day estimates</small></summary>
+<p>Assumes one identical refining session per day using your current material, prices and selling settings.</p>
+<p id="premiumDailyProfit">Estimated daily refining profit: —</p>
+<div id="premiumPaybackPlans" class="premium-payback-plans"></div>
+<div class="premium-quote">
+<p id="premiumGoldStatus" role="status">Open this section to load the Americas Gold price.</p>
+<button type="button" id="refreshPremiumGold">Refresh Gold price</button>
+</div>
+</details>
 <details class="panel" id="deeperDive"><summary>Advanced analysis &amp; settings <small>Optional detailed analysis</small></summary>
 <details class="subsection" id="acquisition"><summary>Acquisition comparison <small>Compare sourcing routes</small></summary>
 <div class="scroll">
@@ -218,6 +227,7 @@
 <script src="js/setup.js"></script>
 <script src="js/destiny-board.js"></script>
 <script src="js/demand.js"></script>
+<script src="js/premium-payback.js"></script>
 <script src="js/refining.js"></script>
 <script src="js/price-status.js"></script>
 <script src="js/ui.js"></script>
