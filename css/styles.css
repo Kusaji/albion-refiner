@@ -924,6 +924,26 @@ input.age-severe,input.age-critical,.used-item.severe,.used-item.critical {
 #profitOverview {
   scroll-margin-top: 16px;
 }
+.profit-mascot {
+  display: none;
+}
+#profitOverview:is([data-result="loss"], [data-result="near"], [data-result="profit"]) .profit-mascot {
+  display: block;
+  flex: 0 0 var(--profit-mascot-size, 56px);
+  height: var(--profit-mascot-size, 56px);
+  background: url("../assets/images/profit-mascot.webp") var(--mascot-position, 0%) center / 300% 100% no-repeat;
+}
+@media (max-width: 600px) {
+  #profitOverview {
+    --profit-mascot-size: 48px;
+  }
+}
+#profitOverview[data-result="near"] {
+  --mascot-position: 50%;
+}
+#profitOverview[data-result="profit"] {
+  --mascot-position: 100%;
+}
 #profitOverview[data-result="profit"]>summary {
   color: var(--positive,#79d7a3);
 }

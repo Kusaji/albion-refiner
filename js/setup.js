@@ -68,7 +68,6 @@ function setup() {
     let img = document.querySelector('.hero-item');
     img.src = 'https://render.albiononline.com/v1/item/' + out + '.png';
     img.alt = name;
-    window.updateMaterialFavicon([family, t, e]);
     fields = [];
     marketMap = [];
     for (let id of ['market', 'requiredMarket', 'finishedMarket', 'source', 'settings', 'freshness'])
