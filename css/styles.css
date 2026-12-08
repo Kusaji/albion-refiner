@@ -1555,6 +1555,18 @@ html[data-theme="light"] input.missing-required {
 .demand-bars > p {
   margin: 0;
 }
+.demand-notes {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--border, #34404e);
+  border-radius: 8px;
+  background: var(--inset, #141a22);
+}
+.demand-notes > p {
+  margin: 0;
+}
 .demand-bar-row {
   padding: 10px 12px;
   border: 1px solid var(--border, #34404e);

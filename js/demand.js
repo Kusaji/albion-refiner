@@ -102,12 +102,14 @@ function renderDemand(q) {
     });
     if (validBatch) add('p', `Expected batch: ${fmt(q)} units.`, bars);
     if (!city) add('p', 'Selected selling city not verified.', bars);
-    if (states.has('poor')) add('p', 'Insufficient demand means the batch meets or exceeds a full reported day of sales, or no sales were reported. Consider a smaller batch or another market.');
-    if (states.has('moderate')) add('p', 'Moderate demand means the batch is a substantial share of daily sales. Consider selling in smaller batches.');
-    if (states.has('good')) add('p', 'Good demand means the batch is at most 25% of reported daily sales.');
-    if (states.has('unknown')) add('p', 'Where demand is unknown, check market history in-game before purchasing.');
-    add('p', 'You may find bulk buyers by joining Albion Online trading and marketplace Discord communities. Direct trades are excluded from reported market demand.');
-    add('p', 'Combined Royal Cities sums each city’s average per reported day. Missing days are not counted as zero, and selling across cities may require transport.');
+    const notes = add('aside', '');
+    notes.className = 'demand-notes';
+    if (states.has('poor')) add('p', 'Insufficient demand means the batch meets or exceeds a full reported day of sales, or no sales were reported. Consider a smaller batch or another market.', notes);
+    if (states.has('moderate')) add('p', 'Moderate demand means the batch is a substantial share of daily sales. Consider selling in smaller batches.', notes);
+    if (states.has('good')) add('p', 'Good demand means the batch is at most 25% of reported daily sales.', notes);
+    if (states.has('unknown')) add('p', 'Where demand is unknown, check market history in-game before purchasing.', notes);
+    add('p', 'You may find bulk buyers by joining Albion Online trading and marketplace Discord communities. Direct trades are excluded from reported market demand.', notes);
+    add('p', 'Combined Royal Cities sums each city’s average per reported day. Missing days are not counted as zero, and selling across cities may require transport.', notes);
     add('h3', refining + ' · Historical sales');
     {
         const avg = average(stats);
