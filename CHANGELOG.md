@@ -1,3 +1,9 @@
+## v0.51 — Homepage polish and price warning settings
+
+- Rename the page headers and browser titles to Albion Refinery.
+- Center the homepage tagline and add the happy knight icon.
+- Add a Calculator toggle beside Appearance to re-enable the outdated price popup after dismissing it.
+
 ## v0.5 — Premium Payback & Market Demand
 
 Albion Refiner v0.5 makes it easier to compare refining opportunities, see how a batch compares with reported sales, and estimate how long refining profits could take to cover Premium on Albion Americas.

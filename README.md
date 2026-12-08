@@ -1,6 +1,6 @@
 # Albion Refiner
 
-**Current release: v0.5** · Albion Online / Americas
+**Current release: v0.51** · Albion Online / Americas
 
 A free, browser-based refining calculator and opportunity finder for Albion Online. Created by YeetMePlease with ChatGPT.
 

@@ -22,7 +22,20 @@
 .tool-card .site-action { margin-top:auto; }
 @media(max-width:600px) { .tool-grid { grid-template-columns:1fr; } }
 
-.landing-tagline { text-align: center; }
+.landing-tagline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 8px;
+  margin: 20px 0 0;
+  text-align: center;
+}
+.landing-community {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 
 .opportunity-budget-toggle { display:flex; align-items:center; gap:12px; font-size:18px; font-weight:700; padding:12px 0; cursor:pointer; }
 .opportunity-budget-toggle input[type="checkbox"] { width:24px; height:24px; min-width:24px; margin:0; padding:0; flex:none; cursor:pointer; }

@@ -28,11 +28,25 @@ function showMissing(all, unit, focusMissing) { const next = new Set(all); for (
         p.open = true; el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.focus({ preventScroll: true }); }; box.append(btn); }
 let usedPrices = [];
 function priceSeverity(hours) { return hours >= 24 ? 'critical' : hours >= 8 ? 'severe' : hours >= 4 ? 'stale' : 'fresh'; }
-let severePriceResult = false, severePriceDismissed = read('albion-severe-price-popup-dismissed') === true;
-function showSeverePriceWarning() { const dialog = $('severePriceDialog'); if (severePriceResult && !severePriceDismissed && !dialog.open)
-    dialog.showModal(); }
+let severePriceResult = false;
+const severePricePreference = 'albion-severe-price-popup-dismissed';
+const severePricePopup = $('severePricePopup');
+severePricePopup.checked = read(severePricePreference) !== true;
+function saveSeverePricePreference() {
+    save(severePricePreference, !severePricePopup.checked);
+}
+severePricePopup.addEventListener('change', saveSeverePricePreference);
+function showSeverePriceWarning() {
+    const dialog = $('severePriceDialog');
+    if (severePriceResult && severePricePopup.checked && !dialog.open)
+        dialog.showModal();
+}
 $('severePriceOK').onclick = () => $('severePriceDialog').close();
-$('severePriceNever').onclick = () => { severePriceDismissed = true; save('albion-severe-price-popup-dismissed', true); $('severePriceDialog').close(); };
+$('severePriceNever').onclick = () => {
+    severePricePopup.checked = false;
+    saveSeverePricePreference();
+    $('severePriceDialog').close();
+};
 function renderUsedPrices() {
     renderOutdated();
     const host = $('usedItems'), alert = $('marketAlert');

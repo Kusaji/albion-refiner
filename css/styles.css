@@ -1366,6 +1366,25 @@ html[data-theme="caer"] {
   border: 1px solid var(--border,#34404e);
   border-radius: 9px;
 }
+.theme-picker:has(.price-warning-toggle) {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.theme-picker .appearance-control,
+.theme-picker .price-warning-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-picker .appearance-control {
+  flex-wrap: wrap;
+}
+.price-warning-toggle input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accentfill, #c5a46b);
+}
 .theme-picker label {
   margin: 0;
   font-weight: 650;
