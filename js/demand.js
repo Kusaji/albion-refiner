@@ -15,7 +15,7 @@ function demandStats(rows, city, now = Date.now()) {
         }
     }
     const period = n => { const a = [...days].filter(([d]) => d >= today - n * 86400000); return { sum: a.reduce((s, [, v]) => s + v, 0), count: a.length }; };
-    return { one: period(1), seven: period(7), month: period(30), days, today };
+    return { seven: period(7), month: period(30), days, today };
 }
 function renderDemand(q) {
     const host = $('demandBody');
@@ -45,37 +45,105 @@ function renderDemand(q) {
     const combined = reported.length ? reported.reduce((sum, x) => sum + x.sum / x.count, 0) : null;
     const coverage = all.reduce((sum, x) => sum + x.count, 0);
     add('h3', `${t}.${e} ${f[3]} · Market demand`);
-    const assess = (label, avg, coverage, parent = host) => { const known = avg !== null && Number.isFinite(q) && q > 0; const share = known ? (avg > 0 ? q / avg * 100 : Infinity) : null; const state = !known ? 'unknown' : share <= 25 ? 'good' : share < 100 ? 'moderate' : 'poor'; const assessment = add('div', '', parent); assessment.className = 'demand-assessment ' + state; add('small', label, assessment); add('h3', ({ good: 'Good market demand', moderate: 'Moderate market demand', poor: 'Insufficient market demand', unknown: 'Unknown market demand' })[state], assessment); add('strong', !known ? 'Unavailable' : Number.isFinite(share) ? share.toFixed(1) + '%' : 'No reported sales', assessment).className = 'demand-share'; add('p', known ? `${fmt(q)} expected units · ${fmt(avg)} average reported units sold per day (7d).` : 'Not enough information to compare your output with reported sales.', assessment); add('p', ({ good: 'Your output is a relatively small share of reported daily sales.', moderate: 'Your output represents a substantial share of reported daily sales. Consider selling in smaller batches.', poor: 'Your output meets or exceeds a full reported average day of sales. Consider a smaller batch or another market. You may also find bulk buyers through Albion Online trading and marketplace Discord communities. Direct trades are not included in reported market demand.', unknown: 'Check market history in-game before purchasing.' })[state], assessment); if (coverage)
-        add('p', coverage, assessment).className = 'demand-coverage'; };
     const average = x => x.seven.count ? x.seven.sum / x.seven.count : null;
-    assess('Refining city · ' + refining, average(stats), stats.seven.count < 7 ? `Incomplete coverage: ${stats.seven.count}/7 days reported. Interpret cautiously.` : '');
+    const comparisons = [[
+        'Refining city · ' + refining + (city === refining ? ' (selected selling city)' : ''),
+        average(stats), stats.seven.count + '/7 days reported',
+    ]];
     if (city && city !== refining) {
         const sell = demandStats(cached.rows, city);
-        assess('Selected selling city · ' + city, average(sell), sell.seven.count < 7 ? `Incomplete coverage: ${sell.seven.count}/7 days reported. Interpret cautiously.` : '');
+        comparisons.push(['Selected selling city · ' + city, average(sell), sell.seven.count + '/7 days reported']);
     }
-    else if (city === refining) {
-        add('p', 'The refining city is also your selected selling city.');
-    }
-    else {
-        add('p', 'Selected selling city not verified.');
-    }
-    assess('Combined Royal Cities', combined, `Coverage: ${coverage}/35 city-days · ${reported.length}/5 cities. Combined estimate sums each city’s average per reported day; missing days are not treated as zero. Selling across cities may require transport.`);
+    comparisons.push(['Combined Royal Cities', combined, `${coverage}/35 city-days · ${reported.length}/5 cities reporting`]);
+
+    const shares = comparisons.map(([, avg]) => avg > 0 && Number.isFinite(q) && q > 0 ? q / avg * 100 : null);
+    const validBatch = Number.isFinite(q) && q > 0;
+    const scale = Math.max(1, validBatch ? q : 0, ...comparisons.map(([, avg]) => avg ?? 0));
+    const bars = add('div', '');
+    bars.className = 'demand-bars';
+    add('p', 'Each bar shows the expected batch in units. Green is within one day of reported sales, red is above it, and the marker shows the 7-day daily average. Historical volume is only a guide.', bars);
+    const states = new Set();
+    comparisons.forEach(([label, avg, history], i) => {
+        const share = shares[i];
+        const zeroSales = avg === 0 && validBatch;
+        const state = zeroSales ? 'poor' : share === null ? 'unknown' : share <= 25 ? 'good' : share < 100 ? 'moderate' : 'poor';
+        states.add(state);
+        const row = add('div', '', bars);
+        row.className = 'demand-bar-row ' + state;
+        const heading = add('div', '', row);
+        heading.className = 'demand-bar-heading';
+        add('h4', label, heading);
+        const value = zeroSales ? 'No reported sales' : share === null ? 'Unavailable' : share.toFixed(1) + '%';
+        add('strong', value, heading);
+        const track = add('div', '', row);
+        track.className = 'demand-bar-track';
+        track.setAttribute('aria-hidden', 'true');
+        if (validBatch && avg !== null) {
+            const within = Math.min(q, avg);
+            const excess = q - within;
+            const withinCount = Math.round(within);
+            const excessCount = q - withinCount;
+            for (const [kind, units, count] of [['within', within, withinCount], ['excess', excess, excessCount]]) {
+                if (units <= 0) continue;
+                const fill = add('span', '', track);
+                fill.className = 'demand-bar-fill ' + kind;
+                fill.style.width = (100 * units / scale) + '%';
+                add('span', fmt(count), fill).className = 'demand-bar-count';
+            }
+            add('p', `≈${fmt(withinCount)} within average · ≈${fmt(excessCount)} above average`, row);
+        }
+        if (avg !== null) {
+            const marker = add('span', '', track);
+            marker.className = 'demand-bar-marker';
+            marker.style.setProperty('--demand-marker', (100 * avg / scale) + '%');
+        }
+        const rating = { good: 'Good demand', moderate: 'Moderate demand', poor: 'Insufficient demand', unknown: 'Unknown demand' }[state];
+        add('p', `${rating} · ${avg === null ? 'Average unavailable' : fmt(avg) + ' units/day'} · ${history}`, row);
+    });
+    if (validBatch) add('p', `Expected batch: ${fmt(q)} units.`, bars);
+    if (!city) add('p', 'Selected selling city not verified.', bars);
+    if (states.has('poor')) add('p', 'Insufficient demand means the batch meets or exceeds a full reported day of sales, or no sales were reported. Consider a smaller batch or another market.');
+    if (states.has('moderate')) add('p', 'Moderate demand means the batch is a substantial share of daily sales. Consider selling in smaller batches.');
+    if (states.has('good')) add('p', 'Good demand means the batch is at most 25% of reported daily sales.');
+    if (states.has('unknown')) add('p', 'Where demand is unknown, check market history in-game before purchasing.');
+    add('p', 'You may find bulk buyers by joining Albion Online trading and marketplace Discord communities. Direct trades are excluded from reported market demand.');
+    add('p', 'Combined Royal Cities sums each city’s average per reported day. Missing days are not counted as zero, and selling across cities may require transport.');
     add('h3', refining + ' · Historical sales');
     {
         const avg = average(stats);
         const grid = add('div', '');
         grid.className = 'demand-grid';
-        for (const [label, value] of [['Last complete UTC day', stats.one.count ? fmt(stats.one.sum) : 'Unavailable'], ['7-day reported sales', stats.seven.count ? fmt(stats.seven.sum) : 'Unavailable'], ['30-day reported sales', stats.month.count ? fmt(stats.month.sum) : 'Unavailable'], ['Average per reported day (7d)', avg === null ? 'Unavailable' : fmt(avg)]]) {
+        const latest = add('div', '', grid);
+        add('small', 'Latest reported UTC day', latest);
+        const latestDay = stats.days.size ? Math.max(...stats.days.keys()) : null;
+        add('strong', latestDay === null ? 'Unavailable' : fmt(stats.days.get(latestDay)), latest);
+        if (latestDay !== null) {
+            const date = new Date(latestDay).toISOString().slice(0, 10);
+            add('small', date + ' · units sold', latest);
+        }
+        for (const [label, value] of [['7-day reported sales', stats.seven.count ? fmt(stats.seven.sum) : 'Unavailable'], ['30-day reported sales', stats.month.count ? fmt(stats.month.sum) : 'Unavailable'], ['Average per reported day (7d)', avg === null ? 'Unavailable' : fmt(avg)]]) {
             const card = add('div', '', grid);
             add('small', label, card);
             add('strong', value, card);
         }
-        add('p', `Coverage: ${stats.seven.count}/7 days · ${stats.month.count}/30 days. Missing days are not counted as zero.`);
+        const yesterday = stats.today - 86400000;
+        const missingYesterday = stats.days.has(yesterday) ? '' : ' No sales data was reported for ' + new Date(yesterday).toISOString().slice(0, 10) + ' (UTC).';
+        add('p', `Coverage: ${stats.seven.count}/7 days · ${stats.month.count}/30 days. Missing days are not counted as zero.` + missingYesterday);
         const chart = add('div', '');
         chart.className = 'demand-chart';
         const vals = Array.from({ length: 7 }, (_, i) => stats.days.get(stats.today - (7 - i) * 86400000));
         const max = Math.max(1, ...vals.filter(v => v !== undefined));
-        vals.forEach((v, i) => { const col = add('div', '', chart); const bar = add('div', v === undefined ? '—' : fmt(v), col); bar.style.height = (v === undefined ? 15 : Math.max(15, v / max * 90)) + 'px'; bar.className = v === undefined ? 'missing' : 'bar'; add('small', new Date(stats.today - (7 - i) * 86400000).toISOString().slice(5, 10), col); });
+        vals.forEach((value, i) => {
+            const col = add('div', '', chart);
+            const date = new Date(stats.today - (7 - i) * 86400000).toISOString().slice(0, 10);
+            col.title = date + ' · ' + (value === undefined ? 'No sales data reported' : fmt(value) + ' units sold');
+            add('span', value === undefined ? '—' : fmt(value), col).className = 'demand-history-value';
+            const bar = add('div', '', col);
+            bar.setAttribute('aria-hidden', 'true');
+            bar.className = value > 0 ? 'demand-history-bar' : 'demand-history-empty';
+            bar.style.height = (value > 0 ? Math.max(2, value / max * 90) : 2) + 'px';
+            add('small', date.slice(5), col);
+        });
     }
     add('h3', 'Selling city comparison');
     const table = add('table', '');

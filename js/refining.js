@@ -97,18 +97,23 @@ function calc() {
     const comparison = $('heartOverview');
     $('recipeAlternatives').hidden = !heartEligible();
     comparison.innerHTML = '';
-    const recipeBanner = $('recommendedRecipe'), recipeIcons = document.createElement('span'), recipeCopy = document.createElement('span');
-    recipeIcons.className = 'recipe-icons';
+    const recipeIcons = useHeart => {
+        const icons = document.createElement('span');
+        icons.className = 'recipe-icons';
+        const items = [[out, f[3]], ...(useHeart ? [['T1_FACTION_' + f[7] + '_TOKEN_1', f[6]]] : [])];
+        for (const [id, label] of items) {
+            const image = document.createElement('img');
+            image.src = 'https://render.albiononline.com/v1/item/' + id + '.png';
+            image.alt = label;
+            image.onerror = () => image.hidden = true;
+            icons.append(image);
+        }
+        return icons;
+    };
+    const recipeCopy = document.createElement('span');
     recipeCopy.className = 'recipe-copy';
     recipeCopy.textContent = (v.recipe === 'auto' ? 'Recommended recipe: ' : 'Selected recipe: ') + (heart ? f[6] + ' recipe' : 'Standard refining (without heart)') + ' · ' + (q === null ? '—' : fmt(q)) + ' ' + f[3] + ' · ' + (noFocus ? 0 : v.focus) + ' focus / unit';
-    for (const [id, label] of [[out, f[3]], ...(heart ? [['T1_FACTION_' + f[7] + '_TOKEN_1', f[6]]] : [])]) {
-        const im = document.createElement('img');
-        im.src = 'https://render.albiononline.com/v1/item/' + id + '.png';
-        im.alt = label;
-        im.onerror = () => im.hidden = true;
-        recipeIcons.append(im);
-    }
-    recipeBanner.replaceChildren(recipeIcons, recipeCopy);
+    $('recommendedRecipe').replaceChildren(recipeIcons(heart), recipeCopy);
     if (heartEligible()) {
         const common = has('lowerQty', returnKey, 'stationRate', 'nutrition', 'sale', 'sellfee') && v.sale > 0 && v[returnKey] <= 100 && v.sellfee <= 100 && (v.lowerQty === 0 || has('lower') && v.lower > 0) && Number.isFinite(rates[selected]) && rates[selected] > 0;
         const recipeCost = use => { const raw = use ? v.heartRaw : v.rawQty; return common && Number.isFinite(raw) && raw > 0 && (!use || has('heart', 'heartQty') && v.heart > 0 && v.heartQty > 0) ? (raw * rates[selected] + v.lowerQty * (v.lower || 0)) * (1 - r) + station + (use ? v.heart * v.heartQty * (1 - hr) : 0) : null; };
@@ -120,7 +125,13 @@ function calc() {
             rows.splice(0, 4, rows[0], rows[2], rows[1], rows[3]);
         const cell = (cost, revenue, mult) => cost === null || mult === null ? '—' : colored((revenue - cost) * mult);
         const alternative = heart ? standard : withHeart;
-        comparison.innerHTML = '<p>' + (heart ? 'Standard recipe (without heart)' : f[6] + ' recipe') + '</p><div class="metrics">' + rows.map(([label, revenue, mult]) => `<div class="metric"><small>${label}</small><strong>${cell(alternative, revenue, mult)}</strong></div>`).join('') + '</div>';
+        const heading = document.createElement('h3');
+        heading.className = 'alternate-recipe-heading';
+        const name = document.createElement('span');
+        name.textContent = heart ? 'Standard recipe (without heart)' : f[6] + ' recipe';
+        heading.append(recipeIcons(!heart), name);
+        comparison.append(heading);
+        comparison.insertAdjacentHTML('beforeend', '<div class="metrics">' + rows.map(([label, revenue, mult]) => `<div class="metric"><small>${label}</small><strong>${cell(alternative, revenue, mult)}</strong></div>`).join('') + '</div>');
     }
     const audit = $('audit');
     audit.replaceChildren();
