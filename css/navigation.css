@@ -4,6 +4,19 @@
 .site-nav a { flex:1 1 140px; }
 .site-nav a[aria-current="page"],.site-action.primary { background:var(--accentfill,#c5a46b); color:#11151c; }
 .site-nav a:focus-visible,.site-action:focus-visible { outline:2px solid var(--accent,#e8c58a); outline-offset:3px; }
+
+@media (hover: hover) {
+  :is(.site-nav a, .site-action, button:enabled):hover {
+    box-shadow: 0 0 12px color-mix(in srgb, var(--accent, #e8c58a) 32%, transparent);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .site-action, button:enabled {
+    transition: box-shadow 180ms ease;
+  }
+}
+
 .tool-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
 .tool-card { display:flex; flex-direction:column; padding:20px; border:1px solid var(--border,#34404e); border-radius:10px; background:var(--input,#10151c); }
 .tool-card .site-action { margin-top:auto; }
@@ -111,7 +124,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .site-nav { view-transition-name: site-navigation; }
   .hero { view-transition-name: site-hero; }
-  .site-nav a { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease; }
+  .site-nav a { transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
   ::view-transition-group(*) { animation-duration: 200ms; animation-timing-function: ease-out; }
   ::view-transition-old(root) { animation: page-fade-out 120ms ease-out both; }
   ::view-transition-new(root) { animation: page-enter 200ms ease-out both; }
