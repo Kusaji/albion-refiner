@@ -33,6 +33,23 @@
 .ranking-section { background:transparent; }
 .ranking-card { min-width:0; padding:14px; overflow-wrap:anywhere; }
 .ranking-card h3 { margin:0 0 8px; }
+.opportunity-badges {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+.opportunity-badges li {
+  padding:2px 7px;
+  border:1px solid #765d37;
+  border-radius:999px;
+  background:#352b1e;
+  color:#efcd89;
+  font-size:12px;
+  font-weight:600;
+}
 .ranking-card p { margin:8px 0; font-size:14px; }
 .ranking-card .pos { font-size:17px; }
 .ranking-metrics { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:7px; font-size:13px; margin:10px 0; }

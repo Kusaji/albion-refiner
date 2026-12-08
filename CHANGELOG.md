@@ -1,3 +1,7 @@
+## v0.44.1 — Opportunity Finder badges
+
+- Highlight leaders in profit, silver per focus, ROI, starting capital, safety score and reported market demand within each ranking.
+
 ## v0.44.0 — Opportunity Finder public release
 
 - Introduce a dedicated Opportunity Finder with maximum-profit, demand-adjusted and conservative safety rankings.
